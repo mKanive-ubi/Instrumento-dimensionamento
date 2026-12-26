@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-ACWOBhLRnmLuTmqj82oEJ2uDWlaSaQJz9OP2LvJEel0='; style-src 'sha256-xEGgSstkODYSBDbPu30yX1UCbQxGqazv670+mCCYy5U='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-Pv437cnfH1+U0QxRL3Rb/9/dzV86lhcIc9jTpCidOOA='; style-src 'sha256-xEGgSstkODYSBDbPu30yX1UCbQxGqazv670+mCCYy5U='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SystemEHeSA Web</title>
 <style>
 :root{--bg:#edf3f1;--bg2:#dbe7e2;--card:#fff;--ink:#18322d;--muted:#637873;--acc:#087b63;--acc2:#20a77f;--line:#d6e3df;--warn:#fff3d6;--warn-ink:#725200;--shadow:0 14px 34px rgba(27,70,59,.10);color-scheme:light}
@@ -226,6 +226,8 @@ function el(tag,texto,classe){const e=document.createElement(tag);if(texto!==und
 function linha(valores,tag='td'){const tr=el('tr');valores.forEach((v,i)=>tr.append(el(tag,v,i>2?'num':'')));return tr}
 function orc(){
  const HT=itens.reduce((t,i)=>t+i.q*i.pu,0),pct=Math.max(0,Number(iva.value)||0),TVA=HT*pct/100,TTC=HT+TVA,c=Number(cambio.value);
+ const agora=new Date(),carimbo=[agora.getFullYear(),agora.getMonth()+1,agora.getDate(),agora.getHours(),agora.getMinutes(),agora.getSeconds()].map((v,i)=>String(v).padStart(i?2:4,'0')).join('');
+ const referencia=`${nome.value.trim()||'ORCAMENTO'}-${carimbo}`;
  const dinheiro=v=>n(v)+' AOA';
  ro.replaceChildren(...itens.map((i,k)=>{const tr=linha([i.a,n(i.q)+' '+i.u,dinheiro(i.pu),dinheiro(i.q*i.pu)]),b=el('button','Remover');b.addEventListener('click',()=>{itens.splice(k,1);orc()});const td=el('td');td.append(b);tr.append(td);return tr}));
  tot.textContent=`Sem IVA: ${dinheiro(HT)} | IVA: ${dinheiro(TVA)} | Total: ${dinheiro(TTC)}`+(c>0?` (${n(TTC/c)} €)`:'');
@@ -235,7 +237,7 @@ function orc(){
  for(const [t,v] of [['Total sem IVA',HT],[`IVA (${n(pct)} %)`,TVA],['Total com IVA',TTC],...(c>0?[['Equivalente em euros',TTC/c]]:[])]){const tr=el('tr'),td=el('td',t,'num');td.colSpan=5;tr.append(td,el('td',t.includes('euros')?n(v)+' €':n(v),'num'));corpo.append(tr)}
  tab.append(head,corpo);
  const assin=el('div',undefined,'assin');assin.append(el('p','O emissor: ______________________'),el('p','O cliente: ______________________'));
- fatura.replaceChildren(el('h1','Orçamento (fatura proforma)'),...[['Data',new Date().toLocaleDateString('pt-PT')],['Referência',nome.value],['Emitido por',emissor.value],['Cliente',cliente.value],['Projeto / local',projeto.value]].filter(x=>x[1]).map(([k,v])=>el('div',k+': '+v)),el('br'),tab,assin,el('p','Documento estimativo. Não substitui uma fatura fiscal.'));
+ fatura.replaceChildren(el('h1','Orçamento (fatura proforma)'),...[['Data',new Date().toLocaleDateString('pt-PT')],['Referência',referencia],['Emitido por',emissor.value],['Cliente',cliente.value],['Projeto / local',projeto.value]].filter(x=>x[1]).map(([k,v])=>el('div',k+': '+v)),el('br'),tab,assin,el('p','Documento estimativo. Não substitui uma fatura fiscal.'));
 }
 add.addEventListener('click',()=>{const e=o.elements,x=e.sel.value!==''?catalogo[e.sel.value]:null,texto=x?x[1]:e.outra.value.trim();if(!texto){msg.textContent='Escolha uma atividade ou escreva outra.';return}if(!o.reportValidity())return;itens.push({c:x?x[0]:'',a:texto,u:e.u.value,q:Number(e.q.value),pu:Number(e.pu.value)});o.reset();orc()});
 del.addEventListener('click',()=>{itens.pop();orc()});
