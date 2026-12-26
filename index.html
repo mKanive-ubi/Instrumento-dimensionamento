@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B1bxnfhmFYFLi5AsUpW2DGQMNJGaxJ6IyHIGZZt07Dg='; style-src 'sha256-pZyugV1VK3in64CeDf6U/F4zg8lUnU+QEDztMgGz1nA='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-MPuu7qoxJzc+c1/5E8XYHfz0IMp2UBu6lWk6gmhxp6E='; style-src 'sha256-xEGgSstkODYSBDbPu30yX1UCbQxGqazv670+mCCYy5U='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SystemEHeSA Web</title>
 <style>
 :root{--bg:#edf3f1;--bg2:#dbe7e2;--card:#fff;--ink:#18322d;--muted:#637873;--acc:#087b63;--acc2:#20a77f;--line:#d6e3df;--warn:#fff3d6;--warn-ink:#725200;--shadow:0 14px 34px rgba(27,70,59,.10);color-scheme:light}
@@ -30,6 +30,25 @@ a[aria-current]{color:var(--acc)!important;font-weight:800}[hidden]{display:none
 .summary-card{background:var(--ink);color:var(--card);border-radius:16px;padding:1.15rem;box-shadow:var(--shadow)}.summary-card h3{margin:0 0 .8rem}.summary-card dl{display:grid;grid-template-columns:1fr auto;gap:.45rem;margin:0}.summary-card dt{color:var(--line)}.summary-card dd{margin:0;font-weight:900}
 .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem}.quick-card{border:1px solid var(--line);border-radius:14px;padding:1rem;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,var(--acc) 8%)}.quick-card strong{display:block;color:var(--acc);margin-bottom:.3rem}.quick-card span{color:var(--muted);font-size:.88rem}
 .result-table{margin-top:.9rem}.result-table td:first-child{color:var(--muted)}.result-table td:last-child{text-align:right}.status{display:flex;align-items:center;gap:.55rem;border-radius:12px;padding:.8rem 1rem;background:var(--warn);color:var(--warn-ink);font-weight:800}
+.plant-banner{padding:clamp(1rem,3vw,1.7rem);background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--card) 82%,var(--acc) 18%))}
+.plant-banner-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}.plant-banner-heading h2{margin:0}.plant-banner-heading p{margin:.25rem 0 0;color:var(--muted)}
+.plant-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem}
+.plant-card{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+.plant-photo{height:clamp(145px,22vw,235px);position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#b8d9c4,#588d70 55%,#234f40)}
+.plant-card:nth-child(2) .plant-photo{background:linear-gradient(145deg,#d7d19a,#8da954 55%,#3e6240)}
+.plant-card:nth-child(3) .plant-photo{background:linear-gradient(145deg,#b4d8c6,#53917e 55%,#285545)}
+.plant-photo:before,.plant-photo:after{content:"";position:absolute;bottom:-18%;width:35%;height:100%;border-radius:100% 0 0 0;transform:rotate(-25deg);background:linear-gradient(90deg,rgba(233,244,197,.08),rgba(226,245,194,.58),rgba(233,244,197,.08))}
+.plant-photo:after{left:52%;height:82%;transform:rotate(22deg);opacity:.7}
+.plant-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+.plant-photo.has-photo img{opacity:1}
+.photo-hint{position:relative;z-index:1;padding:.45rem .7rem;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(15,42,33,.52);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-align:center}
+.plant-photo.has-photo .photo-hint{display:none}
+.plant-card figcaption{padding:.75rem .85rem}.plant-card strong{display:block}.plant-card span{color:var(--muted);font-size:.84rem}
+.photo-credit{margin:.85rem 0 0;color:var(--muted);font-size:.78rem}
+footer{margin:1.5rem 0 .5rem;padding:1.2rem 1rem;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
+footer p{margin:.2rem 0}footer strong{color:var(--ink)}footer .copyright{margin-top:.55rem;font-size:.8rem}
+@media(max-width:850px){.plant-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:.75rem}.hero-grid{grid-template-columns:1fr}.plant-gallery{grid-template-columns:1fr}.plant-photo{height:210px}.plant-banner-heading{align-items:start;flex-direction:column}}
 #fatura{display:none}
 @page{size:A4;margin:14mm}
 @media print{:root{--bg:#fff;--card:#fff;--ink:#000;--acc:#14503f;--line:#999;color-scheme:light}body{font-size:11pt}main{max-width:none;padding:0}button,nav,input[type=file]{display:none!important}section{border:0;padding:0}tr{break-inside:avoid}
@@ -56,6 +75,16 @@ body.devis main>:not(#fatura){display:none!important}body.devis #fatura{display:
 <aside class="summary-card"><h3>Resumo rápido</h3><dl id="dashboard-resumo"><dt>Modo</dt><dd>Aguardar dados</dd></dl></aside>
 </div>
 </section>
+<section class="p plant-banner" aria-labelledby="plantas-titulo">
+<div class="plant-banner-heading"><div><h2 id="plantas-titulo">Macrófitas em destaque</h2><p>Espécies vegetais utilizadas em filtros plantados para tratamento de efluentes.</p></div></div>
+<div class="plant-gallery">
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/arundo-donax.jpg" alt="Arundo donax, caniço gigante fotografado em Angola" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Arundo donax</strong><span>Caniço-gigante · Bengo, Angola</span></figcaption></figure>
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/pennisetum-purpureum.jpg" alt="Pennisetum purpureum, capim-elefante fotografado no Uíge" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Pennisetum purpureum</strong><span>Capim-elefante · Uíge, Angola</span></figcaption></figure>
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/cyperus-papyrus.jpg" alt="Cyperus papyrus, papiro" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Cyperus papyrus</strong><span>Papiro · macrófita local</span></figcaption></figure>
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/typha-massette.jpg" alt="Massettes, plantas macrófitas de Angola" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Massettes (Typha)</strong><span>Taboas · macrófita local</span></figcaption></figure>
+</div>
+<p class="photo-credit">Fotografias e espécies: tese de referência, figuras 24, 48 e 49; recortes da prancha de espécies locais.</p>
+</section>
 <section class="p">
 <h2>Módulos de dimensionamento</h2>
 <div class="quick-grid">
@@ -71,8 +100,18 @@ body.devis main>:not(#fatura){display:none!important}body.devis #fatura{display:
 <section id="fv2" class="p"><h2>Filtro vertical 2.º andar (medido)</h2><p>Usa os dados do <a href="#fv1">1.º andar</a>.</p><table id="r2"></table></section><section id="fh" class="p"><h2>Filtro horizontal (medido), após reator UASB</h2><form id="h" class="g"></form><table id="rh"></table></section><section id="nm-fv1" class="p"><h2>Filtro vertical 1.º andar (não medido)</h2><p>Introduza as cargas por habitante adotadas no projeto.</p><form id="m" class="g"></form><table id="rm1"></table></section><section id="nm-fv2" class="p"><h2>Filtro vertical 2.º andar (não medido)</h2><p>Usa os dados do <a href="#nm-fv1">1.º andar não medido</a>.</p><table id="rm2"></table></section><section id="nm-fh" class="p"><h2>Filtro horizontal (não medido)</h2><form id="mh" class="g"></form><table id="rmh"></table></section><section id="tubos" class="p"><h2>Tubagens</h2><form id="t" class="g"></form><table id="rt"></table></section><section id="chegada" class="p"><h2>Caixa de chegada</h2><form id="c-chegada" class="g cx"></form><table id="r-chegada"></table></section><section id="reparticao" class="p"><h2>Caixa de repartição</h2><form id="c-reparticao" class="g cx"></form><table id="r-reparticao"></table></section><section id="noue" class="p"><h2>Vala de infiltração</h2><form id="c-noue" class="g cx"></form><table id="r-noue"></table></section><section id="atividades" class="p"><h2>Atividades</h2><ul><li>Levantamento topográfico</li><li>Terraplenagem</li><li>Impermeabilização</li><li>Enchimento (materiais filtrantes)</li><li>Plantação de macrófitas</li><li>Tubagens e acessórios</li><li>Caixas em betão</li></ul><p>No <a href="#devis">custo estimado</a>, a lista detalhada traz a unidade e o preço de referência.</p></section><section id="devis" class="p"><h2>Custo estimado</h2><div class="g"><label>Cliente<input id="cliente" maxlength="80"></label><label>Projeto / local<input id="projeto" maxlength="80"></label><label>Emitido por<input id="emissor" maxlength="80"></label><label>IVA (%)<input id="iva" type="number" min="0" step="any" value="14"></label></div><h3>Adicionar linha</h3><p>Os preços sugeridos são os da tese (2021). Atualize-os antes de usar.</p><form id="o" class="g"><label>Atividade<select name="sel"></select></label><label>Outra atividade<input name="outra" maxlength="120"></label><label>Unidade<input name="u" required></label><label>Quantidade<input name="q" type="number" step="any" min="0" required></label><label>Preço unitário (AOA)<input name="pu" type="number" step="any" min="0" required></label></form><button id="add">Adicionar</button> <button id="del">Retirar a última linha</button><table id="ro"></table><p><label>Câmbio (AOA por 1 €)<input id="cambio" type="number" step="any" min="0"></label></p><p id="tot"></p><h3>Orçamentos guardados</h3><p>Ficam apenas neste navegador. Exporte uma cópia de segurança.</p><div class="g"><label>Nome do orçamento<input id="nome" maxlength="80"></label><label>Guardados<select id="lista"></select></label></div><button id="gravar">Guardar</button> <button id="abrir">Abrir</button> <button id="apagar">Eliminar</button> <button id="exportar">Exportar ficheiro</button><p><label>Importar ficheiro<input id="importar" type="file" accept=".json"></label></p><p id="msg" role="status"></p></section>
 <div id="fatura"></div>
 <button id="imp">Imprimir ou guardar em PDF</button>
+<footer>
+<p>Desenvolvimento técnico: <strong>Prof. Dr. Mampuya Kinda Fidele</strong></p>
+<p>Desenvolvimento da aplicação: <strong>Ass. Eng. Moyo Kanivengidio</strong></p>
+<p class="copyright">© 2026 SystemEHeSA · Todos os direitos reservados.</p>
+</footer>
 </main>
 <script>
+document.querySelectorAll('.plant-photo img').forEach(img=>{
+ const mostrar=()=>img.parentElement.classList.add('has-photo');
+ img.addEventListener('load',mostrar);
+ if(img.complete&&img.naturalWidth)mostrar();
+});
 function degrilleur(x){
  const O=x.e/(x.e+x.d), S=x.Q/(x.v*O*x.C), a=x.ang*Math.PI/180, L=x.t/Math.sin(a);
  const dh=x.beta*Math.pow(x.d/x.e,4/3)*x.v*x.v/(2*9.81)*Math.sin(a);
