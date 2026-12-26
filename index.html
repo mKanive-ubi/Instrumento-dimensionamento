@@ -1,25 +1,35 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OlBvb0J0X5BaPIRA4mi87DyylPEoIChYe/7oyVaFHEM='; style-src 'sha256-OC2kFkbjSz1KELbuH42fXAF/3IqW89Hdhzo18XYaYow='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B1bxnfhmFYFLi5AsUpW2DGQMNJGaxJ6IyHIGZZt07Dg='; style-src 'sha256-pZyugV1VK3in64CeDf6U/F4zg8lUnU+QEDztMgGz1nA='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SystemEHeSA Web</title>
 <style>
-:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--acc:#1f6f5c;--line:#b9cdc6;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#101c19;--card:#182925;--ink:#e3efeb;--acc:#5cc2a7;--line:#36524a;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:52rem;margin:auto;padding:1rem}
-h1{color:var(--acc);border-bottom:4px double var(--acc)}
-section{background:var(--card);border:1px solid var(--line);padding:1rem;margin-bottom:1rem}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem}
-label{display:flex;flex-direction:column;justify-content:end;font-size:.9rem}
-input,select,button{font:inherit;padding:.4rem;background:var(--card);color:var(--ink);border:1px solid var(--line)}
-button{margin-top:.8rem;border-color:var(--acc);color:var(--acc);cursor:pointer}
-td{border-bottom:1px solid var(--line);padding:.25rem .8rem .25rem 0}
-nav{display:flex;flex-wrap:wrap;gap:.3rem;border:1px solid var(--line);background:var(--card);padding:.3rem;margin-bottom:1rem}
-nav details{position:relative}summary,nav>a{cursor:pointer;padding:.4rem .7rem;list-style:none}
-nav ul{position:absolute;z-index:2;margin:0;padding:.3rem 0;list-style:none;background:var(--card);border:1px solid var(--line);min-width:17rem}
-nav a{display:block;color:var(--ink);text-decoration:none}nav li a{padding:.35rem .8rem}
-a[aria-current]{color:var(--acc);font-weight:700}[hidden]{display:none!important}
+:root{--bg:#edf3f1;--bg2:#dbe7e2;--card:#fff;--ink:#18322d;--muted:#637873;--acc:#087b63;--acc2:#20a77f;--line:#d6e3df;--warn:#fff3d6;--warn-ink:#725200;--shadow:0 14px 34px rgba(27,70,59,.10);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101916;--bg2:#172520;--card:#1b2a26;--ink:#e8f3ef;--muted:#abc0ba;--acc:#63d2b4;--acc2:#7ce1c2;--line:#355148;--warn:#49391b;--warn-ink:#ffe0a3;--shadow:0 14px 34px rgba(0,0,0,.22);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);font:16px/1.55 Inter,Segoe UI,system-ui,sans-serif}
+main{max-width:66rem;margin:auto;padding:1.25rem}
+h1,h2,h3{line-height:1.15}h1{color:var(--ink);margin:.15rem 0 .7rem;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em}h2{font-size:1.45rem;margin-top:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.85rem}
+label{display:flex;flex-direction:column;justify-content:end;gap:.35rem;font-size:.88rem;font-weight:700;color:var(--muted)}
+input,select,button{font:inherit;padding:.72rem .8rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;outline:none}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}
+button{margin-top:.8rem;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(8,123,99,.18)}
+button:hover{background:var(--acc2)}td,th{border-bottom:1px solid var(--line);padding:.55rem .7rem .55rem 0}th{text-align:left;color:var(--muted)}table{width:100%;border-collapse:collapse}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;border:1px solid var(--line);background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border-radius:14px;padding:.35rem;margin-bottom:1.25rem;position:sticky;top:.5rem;z-index:10}
+@media(prefers-color-scheme:dark){nav{background:rgba(27,42,38,.88)}}
+nav details{position:relative}summary,nav>a{cursor:pointer;padding:.55rem .75rem;list-style:none;border-radius:9px}nav>a{color:var(--ink);text-decoration:none;font-weight:700}
+nav ul{position:absolute;z-index:20;margin:.35rem 0 0;padding:.35rem 0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:18rem}
+nav a{display:block;color:var(--ink);text-decoration:none}nav li a{padding:.45rem .85rem}nav a:hover,summary:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+a[aria-current]{color:var(--acc)!important;font-weight:800}[hidden]{display:none!important}
+.hero{background:radial-gradient(circle at 90% 10%,rgba(32,167,127,.20),transparent 32%),linear-gradient(135deg,var(--card),color-mix(in srgb,var(--card) 76%,var(--bg2)));overflow:hidden}
+.hero p{max-width:46rem;color:var(--muted);font-size:1.05rem}.eyebrow{display:inline-flex;gap:.5rem;align-items:center;text-transform:uppercase;font-size:.75rem;letter-spacing:.14em;font-weight:900;color:var(--acc)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.25rem;align-items:center}.hero-actions{display:flex;flex-wrap:wrap;gap:.6rem}.hero-actions a{border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;text-decoration:none;color:var(--ink);font-weight:800;background:var(--card)}
+.hero-actions a.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.summary-card{background:var(--ink);color:var(--card);border-radius:16px;padding:1.15rem;box-shadow:var(--shadow)}.summary-card h3{margin:0 0 .8rem}.summary-card dl{display:grid;grid-template-columns:1fr auto;gap:.45rem;margin:0}.summary-card dt{color:var(--line)}.summary-card dd{margin:0;font-weight:900}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem}.quick-card{border:1px solid var(--line);border-radius:14px;padding:1rem;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,var(--acc) 8%)}.quick-card strong{display:block;color:var(--acc);margin-bottom:.3rem}.quick-card span{color:var(--muted);font-size:.88rem}
+.result-table{margin-top:.9rem}.result-table td:first-child{color:var(--muted)}.result-table td:last-child{text-align:right}.status{display:flex;align-items:center;gap:.55rem;border-radius:12px;padding:.8rem 1rem;background:var(--warn);color:var(--warn-ink);font-weight:800}
 #fatura{display:none}
 @page{size:A4;margin:14mm}
 @media print{:root{--bg:#fff;--card:#fff;--ink:#000;--acc:#14503f;--line:#999;color-scheme:light}body{font-size:11pt}main{max-width:none;padding:0}button,nav,input[type=file]{display:none!important}section{border:0;padding:0}tr{break-inside:avoid}
@@ -28,10 +38,34 @@ body.devis main>:not(#fatura){display:none!important}body.devis #fatura{display:
 </style>
 </head>
 <body><main>
-<h1>SystemEHeSA Web</h1>
-<p>Dimensionamento de filtros plantados. Versão 1, em fase de validação. Valores iniciais: exemplo da tese.</p>
-<nav><a href="#inicio">Início</a><details name="m"><summary>Cálculo ▾</summary><ul><li><a href="#degrilleur">Dégrilleur</a></li><li><a href="#fv1">Filtro vertical 1.º andar (medido)</a></li><li><a href="#fv2">Filtro vertical 2.º andar (medido)</a></li><li><a href="#fh">Filtro horizontal (medido)</a></li><li><a href="#nm-fv1">Filtro vertical 1.º andar (não medido)</a></li><li><a href="#nm-fv2">Filtro vertical 2.º andar (não medido)</a></li><li><a href="#nm-fh">Filtro horizontal (não medido)</a></li><li><a href="#tubos">Tubagens</a></li><li><a href="#chegada">Caixa de chegada</a></li><li><a href="#reparticao">Caixa de repartição</a></li><li><a href="#noue">Vala de infiltração</a></li></ul></details><details name="m"><summary>Orçamento ▾</summary><ul><li><a href="#atividades">Atividades</a></li><li><a href="#devis">Custo estimado</a></li></ul></details></nav>
-<section id="inicio" class="p"><h2>Menu principal</h2><p>Escolha um formulário nos menus. Já disponíveis:</p><p><a href="#degrilleur">Dégrilleur</a></p><p><a href="#fv1">Filtro vertical, 1.º andar (efluente medido)</a></p><p><a href="#fv2">Filtro vertical, 2.º andar (efluente medido)</a></p><p><a href="#fh">Filtro horizontal</a></p><p><a href="#tubos">Tubagem coletora</a></p></section>
+<header>
+<div class="eyebrow">Ferramenta técnica · Angola</div>
+<nav aria-label="Navegação principal">
+<a href="#inicio">Início</a>
+<details name="m"><summary>Cálculo ▾</summary><ul><li><a href="#degrilleur">Dégrilleur</a></li><li><a href="#fv1">Filtro vertical 1.º andar (medido)</a></li><li><a href="#fv2">Filtro vertical 2.º andar (medido)</a></li><li><a href="#fh">Filtro horizontal (medido)</a></li><li><a href="#nm-fv1">Filtro vertical 1.º andar (não medido)</a></li><li><a href="#nm-fv2">Filtro vertical 2.º andar (não medido)</a></li><li><a href="#nm-fh">Filtro horizontal (não medido)</a></li><li><a href="#tubos">Tubagens</a></li><li><a href="#chegada">Caixa de chegada</a></li><li><a href="#reparticao">Caixa de repartição</a></li><li><a href="#noue">Vala de infiltração</a></li></ul></details>
+<details name="m"><summary>Orçamento ▾</summary><ul><li><a href="#atividades">Atividades</a></li><li><a href="#devis">Custo estimado</a></li></ul></details>
+</nav>
+</header>
+<section id="inicio" class="p hero">
+<div class="hero-grid">
+<div>
+<h1>Dimensionamento inteligente de filtros plantados</h1>
+<p>Uma ferramenta prática para dimensionar filtros verticais, horizontais, tubagens e anexos de tratamento, com valores iniciais fundamentados na tese de 2021.</p>
+<div class="hero-actions"><a class="primary" href="#fv1">Iniciar cálculo</a><a href="#atividades">Ver custo estimado</a></div>
+</div>
+<aside class="summary-card"><h3>Resumo rápido</h3><dl id="dashboard-resumo"><dt>Modo</dt><dd>Aguardar dados</dd></dl></aside>
+</div>
+</section>
+<section class="p">
+<h2>Módulos de dimensionamento</h2>
+<div class="quick-grid">
+<a class="quick-card" href="#fv1"><strong>Filtro vertical · 1.º andar</strong><span>DCO, DBO₅, MES, NTK e carga hidráulica.</span></a>
+<a class="quick-card" href="#fv2"><strong>Filtro vertical · 2.º andar</strong><span>Refinamento do tratamento em série.</span></a>
+<a class="quick-card" href="#fh"><strong>Filtro horizontal</strong><span>P-K-C*, retenção e carga transversal.</span></a>
+<a class="quick-card" href="#tubos"><strong>Tubagens</strong><span>Diâmetro, Manning, caudal e secção plena.</span></a>
+</div>
+<p class="status">Valores de projeto devem ser validados por profissional habilitado antes da construção.</p>
+</section>
 <section id="degrilleur" class="p"><h2>Dégrilleur (grelha manual)</h2><form id="d" class="g"></form><table id="rd"></table></section>
 <section id="fv1" class="p"><h2>Filtro vertical, 1.º andar (efluente medido)</h2><form id="f" class="g"></form><table id="rf"></table></section>
 <section id="fv2" class="p"><h2>Filtro vertical 2.º andar (medido)</h2><p>Usa os dados do <a href="#fv1">1.º andar</a>.</p><table id="r2"></table></section><section id="fh" class="p"><h2>Filtro horizontal (medido), após reator UASB</h2><form id="h" class="g"></form><table id="rh"></table></section><section id="nm-fv1" class="p"><h2>Filtro vertical 1.º andar (não medido)</h2><p>Introduza as cargas por habitante adotadas no projeto.</p><form id="m" class="g"></form><table id="rm1"></table></section><section id="nm-fv2" class="p"><h2>Filtro vertical 2.º andar (não medido)</h2><p>Usa os dados do <a href="#nm-fv1">1.º andar não medido</a>.</p><table id="rm2"></table></section><section id="nm-fh" class="p"><h2>Filtro horizontal (não medido)</h2><form id="mh" class="g"></form><table id="rmh"></table></section><section id="tubos" class="p"><h2>Tubagens</h2><form id="t" class="g"></form><table id="rt"></table></section><section id="chegada" class="p"><h2>Caixa de chegada</h2><form id="c-chegada" class="g cx"></form><table id="r-chegada"></table></section><section id="reparticao" class="p"><h2>Caixa de repartição</h2><form id="c-reparticao" class="g cx"></form><table id="r-reparticao"></table></section><section id="noue" class="p"><h2>Vala de infiltração</h2><form id="c-noue" class="g cx"></form><table id="r-noue"></table></section><section id="atividades" class="p"><h2>Atividades</h2><ul><li>Levantamento topográfico</li><li>Terraplenagem</li><li>Impermeabilização</li><li>Enchimento (materiais filtrantes)</li><li>Plantação de macrófitas</li><li>Tubagens e acessórios</li><li>Caixas em betão</li></ul><p>No <a href="#devis">custo estimado</a>, a lista detalhada traz a unidade e o preço de referência.</p></section><section id="devis" class="p"><h2>Custo estimado</h2><div class="g"><label>Cliente<input id="cliente" maxlength="80"></label><label>Projeto / local<input id="projeto" maxlength="80"></label><label>Emitido por<input id="emissor" maxlength="80"></label><label>IVA (%)<input id="iva" type="number" min="0" step="any" value="14"></label></div><h3>Adicionar linha</h3><p>Os preços sugeridos são os da tese (2021). Atualize-os antes de usar.</p><form id="o" class="g"><label>Atividade<select name="sel"></select></label><label>Outra atividade<input name="outra" maxlength="120"></label><label>Unidade<input name="u" required></label><label>Quantidade<input name="q" type="number" step="any" min="0" required></label><label>Preço unitário (AOA)<input name="pu" type="number" step="any" min="0" required></label></form><button id="add">Adicionar</button> <button id="del">Retirar a última linha</button><table id="ro"></table><p><label>Câmbio (AOA por 1 €)<input id="cambio" type="number" step="any" min="0"></label></p><p id="tot"></p><h3>Orçamentos guardados</h3><p>Ficam apenas neste navegador. Exporte uma cópia de segurança.</p><div class="g"><label>Nome do orçamento<input id="nome" maxlength="80"></label><label>Guardados<select id="lista"></select></label></div><button id="gravar">Guardar</button> <button id="abrir">Abrir</button> <button id="apagar">Eliminar</button> <button id="exportar">Exportar ficheiro</button><p><label>Importar ficheiro<input id="importar" type="file" accept=".json"></label></p><p id="msg" role="status"></p></section>
@@ -52,15 +86,19 @@ function filtro(x){
  let c=Math.ceil(Math.sqrt(Su)*10)/10;
  while(3*c*c/x.P<1.2)c=Math.round((c+0.1)*10)/10;
  const A=c*c, V=A*x.lame, Qal=A*0.5;
- return {M,S,lim,Su,c,A,At:3*A,EH:3*A/x.P,V,Qal,N:x.Q/V,q:Qal/60,T:V/(Qal/60)};
+ return {M,S,lim,Su,c,A,At:3*A,EH:3*A/x.P,V,Qal,N:x.Q/V,q:Qal/60,T:V/(Qal/60),roseaux:4*3*A};
 }
 const campos={
  h:[['P','População (EH)',450],['Q','Caudal médio diário (m³/d)',46],['DBOeh','CBO₅ bruta (g/EH/d)',33.3],['Co','Concentração a atingir (mg/L)',30],['C0','Concentração de fundo C* (mg/L)',7],['kA','kA (m/ano)',32],['esteiras','Número P (P-k-C*)',3],['poro','Porosidade',0.35],['comp','Comprimento do compartimento (m)',38],['larg','Largura do compartimento (m)',21]],
  t:[['Qp','Caudal de ponta da rede (m³/s)',0.00153],['i','Declive (m/m)',0.02],['man','Coeficiente de Manning n',0.014],['K','Rugosidade K (Strickler)',70]],
  d:[['Q','Caudal de ponta (m³/s)',0.00153],['v','Velocidade (m/s)',0.6],['d','Espessura das barras (mm)',10],['e','Espaço entre barras (mm)',30],['C','Coeficiente de colmatagem',0.3],['t','Altura de água (m)',0.1],['beta','Coeficiente de forma β',1.79],['ang','Inclinação (graus)',60]],
  f:[['P','População (EH)',450],['Q','Caudal médio diário (m³/d)',46],['DCO','CQO / DCO (mg/L)',535],['DBO','CBO₅ / DBO₅ (mg/L)',326],['MES','SST / MES (mg/L)',362],['NTK','NTK (mg/L)',70],['lame','Lâmina de água por descarga (m)',0.03]]};
-const n=(v,c=2)=>v.toLocaleString('pt-PT',{maximumFractionDigits:c});
+const n=(v,c=2)=>Number.isFinite(v)?v.toLocaleString('pt-PT',{maximumFractionDigits:c}):'—';
 const linhas=r=>r.map(([a,b])=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('');
+function atualizarResumo(items){
+ const alvo=document.getElementById('dashboard-resumo');
+ if(alvo)alvo.innerHTML=items.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
 function filtro2(x){
  const um=filtro(x),Su1=um.Su,rec={DCO:300,DBO5:120,MES:140,NTK:30},tx={DCO:.8,DBO5:.9,MES:.9};
  const M={};for(const k in tx)M[k]=rec[k]*Su1*(1-tx[k]);
@@ -69,7 +107,7 @@ function filtro2(x){
  const lim=Object.keys(S).reduce((p,q)=>S[q]>S[p]?q:p),Su=S[lim];
  const c=Math.max(um.c,Math.ceil(Math.sqrt(Su)*10)/10);
  const out={DCO:M.DCO*.25,DBO5:M.DBO5*.2,MES:M.MES*.2,NTK:(15-1.194*15**0.8622)*S.NTK};
- return {M,S,lim,Su,c,A:c*c,At:2*c*c,EH:2*c*c/x.P,out};
+ return {M,S,lim,Su,c,A:c*c,At:2*c*c,EH:2*c*c/x.P,out,roseaux:4*2*c*c};
 }
 function horizontal(x){
  const Ci=x.DBOeh*x.P/x.Q/3;
@@ -80,7 +118,7 @@ function horizontal(x){
  const comp=auto?Math.ceil(Math.max(St/2/larg,3.5*x.P/(2*larg),5.5*x.Q/(x.poro*0.5*2*larg))-1e-9):x.comp;
  const A=comp*larg,At=2*A;
  const vol=h=>larg*h*(comp+Math.SQRT2*h),Vs=vol(0.5),Vc=vol(0.6);
- return {comp,larg,Vs,Vc,transv:x.DBOeh*x.P/3/larg,Ci,St,Su:St/2,A,At,EH:At/x.P,HLR:x.Q/At,Ts:At*0.5*x.poro/x.Q,carga:Ci*x.Q/At};
+ return {comp,larg,Vs,Vc,transv:x.DBOeh*x.P/3/larg,Ci,St,Su:St/2,A,At,EH:At/x.P,HLR:x.Q/At,Ts:At*0.5*x.poro/x.Q,carga:Ci*x.Q/At,roseaux:4*At};
 }
 const tipos=[['Coletor da rede',1,1.09,0.68],['Distribuidores, 1.º andar',3,1.12,0.73],['Repartidores, 1.º andar',6,1.10,0.68],['Distribuidores, 2.º andar',2,1.08,0.65],['Repartidores, 2.º andar',8,1.04,0.58]];
 function coletor(x){
@@ -106,7 +144,7 @@ function naoMedido(){
   rm2.innerHTML=linhas([...Object.keys(b.S).map(k=>[`Superfície segundo ${k}`,n(b.S[k])+' m²']),['Fator limitante',b.lim],['Lado do compartimento',n(b.c,1)+' m'],['Total (2 compartimentos)',n(b.At)+' m²'],...Object.keys(b.out).map(k=>[`${k} no efluente tratado`,n(b.out[k]/x.Q,1)+' mg/L']),...volumes(b.c,0.3,2)]);
  }
  const h=ler('mh'),r=h&&horizontal(h);
- rmh.innerHTML=r?linhas([['Superfície total necessária',n(r.St,1)+' m²'],['Total adotado',n(r.At)+' m²'+(r.At<r.St?' (INSUFICIENTE)':'')],['Superfície por EH',n(r.EH)+' m²/EH'],['Tempo de retenção',n(r.Ts)+' dias'],['Carga orgânica',n(r.carga)+' g/m²/d'],...linhasFH(r)]):linhas([['Verifique os dados','valores positivos']]);
+ rmh.innerHTML=r?linhas([['Superfície total necessária',n(r.St,1)+' m²'],['Total adotado',n(r.At)+' m²'+(r.At<r.St?' (INSUFICIENTE)':'')],['Superfície por EH',n(r.EH)+' m²/EH'],['Tempo de retenção',n(r.Ts)+' dias'],['Carga orgânica',n(r.carga)+' g/m²/d'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...linhasFH(r)]):linhas([['Verifique os dados','valores positivos']]);
 }
 function linhasFH(r){return [['Comprimento de cada compartimento',n(r.comp)+' m'],['Largura de cada compartimento',n(r.larg)+' m'],['Carga na secção transversal',n(r.transv,1)+' g/m²/d'+(r.transv>=250?' (EXCESSIVA)':'')],['Volume da camada saturada (0,50 m)',n(r.Vs,1)+' m³'],['Volume da camada de transição (0,10 m)',n(r.Vc-r.Vs,1)+' m³'],['Volume por compartimento',n(r.Vc,1)+' m³'],['Volume total (2 compartimentos)',n(2*r.Vc,1)+' m³']]}
 function ler(id){const o={};for(const el of document.getElementById(id).elements){o[el.name]=Number(el.value);if(el.name=="tipo")continue;if(!(o[el.name]>0&&isFinite(o[el.name]))||(el.name=='ang'&&o[el.name]>90))return null}return o}
@@ -115,12 +153,14 @@ function calc(){
  let x=ler('d');
  if(x){const r=degrilleur(x);rd.innerHTML=linhas([['Superfície da grelha',n(r.S,4)+' m²'],['Razão O',n(r.O)],['Comprimento molhado',n(r.L)+' m'],['Largura',n(r.l)+' m'],['Perda de carga',n(r.dh,4)+' m'],['Altura máxima',n(r.H,3)+' m']])}else rd.innerHTML=erro;
  x=ler('h');let r=x&&horizontal(x);
- rh.innerHTML=r?linhas([['CBO₅ à saída do UASB',n(r.Ci)+' mg/L'],['Superfície total necessária',n(r.St,1)+' m²'],['Necessária por compartimento',n(r.Su,1)+' m²'],['Compartimento adotado',n(r.A)+' m²'+(r.A<r.Su?' (INSUFICIENTE)':'')],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Carga hidráulica',n(r.HLR,3)+' m³/m²/d'],['Tempo de retenção (camada saturada de 0,50 m)',n(r.Ts)+' dias'],['Carga orgânica',n(r.carga)+' g/m²/d'],...linhasFH(r)]):erro;
+ rh.innerHTML=r?linhas([['CBO₅ à saída do UASB',n(r.Ci)+' mg/L'],['Superfície total necessária',n(r.St,1)+' m²'],['Necessária por compartimento',n(r.Su,1)+' m²'],['Compartimento adotado',n(r.A)+' m²'+(r.A<r.Su?' (INSUFICIENTE)':'')],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Carga hidráulica',n(r.HLR,3)+' m³/m²/d'],['Tempo de retenção (camada saturada de 0,50 m)',n(r.Ts)+' dias'],['Carga orgânica',n(r.carga)+' g/m²/d'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...linhasFH(r)]):erro;
  x=ler('t');r=x&&coletor(x);
  rt.innerHTML=r?linhas([['Número de tubos',r.nt],['Caudal por tubo',n(r.Q,5)+' m³/s'],['Diâmetro calculado',n(r.Dc,4)+' m'],['Diâmetro normalizado',n(r.D,3)+' m'],['Secção plena',n(r.S,4)+' m²'],['Velocidade a secção plena',n(r.V,3)+' m/s'],['Caudal a secção plena',n(r.QH,5)+' m³/s'],['Velocidade de escoamento',n(r.Vh,3)+' m/s'],['Altura de água',n(r.h,3)+' m']]):erro;
  x=ler('f');
- if(x){const r=filtro(x);rf.innerHTML=linhas([...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²'+(r.M[k]?` (carga ${n(r.M[k],0)} g/d)`:'')]),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento quadrado',n(r.c,1)+' m'],['Superfície de um compartimento',n(r.A)+' m²'],['Total (3 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Volume por descarga',n(r.V)+' m³'],['Caudal de alimentação',n(r.Qal,1)+' m³/h ('+n(r.q)+' m³/min)'],['Descargas por dia',n(r.N,1)],['Duração da alimentação',n(r.T,1)+' min'],...volumes(r.c,0.5,3)])}else rf.innerHTML=erro;
- if(x){const r=filtro2(x);r2.innerHTML=linhas([...Object.keys(r.M).map(k=>[`${k} à saída do 1.º andar`,`${n(r.M[k],1)} g/d (${n(r.M[k]/x.Q)} mg/L)`]),...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)])}else r2.innerHTML=erro;
+ if(x){const r=filtro(x);rf.innerHTML=linhas([...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²'+(r.M[k]?` (carga ${n(r.M[k],0)} g/d)`:'')]),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento quadrado',n(r.c,1)+' m'],['Superfície de um compartimento',n(r.A)+' m²'],['Total (3 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Volume por descarga',n(r.V)+' m³'],['Caudal de alimentação',n(r.Qal,1)+' m³/h ('+n(r.q)+' m³/min)'],['Descargas por dia',n(r.N,1)],['Duração da alimentação',n(r.T,1)+' min'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...volumes(r.c,0.5,3)]);
+ atualizarResumo([['Filtro vertical','1.º andar'],['Fator limitante',r.lim],['População',n(x.P,0)+' EH'],['Superfície total',n(r.At)+' m²'],['Por equivalente',n(r.EH)+' m²/EH']]);
+ }else {rf.innerHTML=erro;atualizarResumo([['Estado','Dados incompletos'],['Ação','Verificar os campos']]);}
+ if(x){const r=filtro2(x);r2.innerHTML=linhas([...Object.keys(r.M).map(k=>[`${k} à saída do 1.º andar`,`${n(r.M[k],1)} g/d (${n(r.M[k]/x.Q)} mg/L)`]),...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)])}else r2.innerHTML=erro;
 }
 for(const id in campos)document.getElementById(id).innerHTML=campos[id].map(([k,t,v])=>`<label>${t}<input name="${k}" type="number" step="any" value="${v}"></label>`).join('')+(id=='f'?'<label>Cargas de referência<select name="ref"><option value="2">Mínimas (como no programa)</option><option value="1">Recomendadas (tese)</option></select></label>':'');
 function ir(){
