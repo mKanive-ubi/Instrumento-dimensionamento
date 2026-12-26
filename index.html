@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-MPuu7qoxJzc+c1/5E8XYHfz0IMp2UBu6lWk6gmhxp6E='; style-src 'sha256-xEGgSstkODYSBDbPu30yX1UCbQxGqazv670+mCCYy5U='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-ACWOBhLRnmLuTmqj82oEJ2uDWlaSaQJz9OP2LvJEel0='; style-src 'sha256-xEGgSstkODYSBDbPu30yX1UCbQxGqazv670+mCCYy5U='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SystemEHeSA Web</title>
 <style>
 :root{--bg:#edf3f1;--bg2:#dbe7e2;--card:#fff;--ink:#18322d;--muted:#637873;--acc:#087b63;--acc2:#20a77f;--line:#d6e3df;--warn:#fff3d6;--warn-ink:#725200;--shadow:0 14px 34px rgba(27,70,59,.10);color-scheme:light}
@@ -75,7 +75,7 @@ body.devis main>:not(#fatura){display:none!important}body.devis #fatura{display:
 <aside class="summary-card"><h3>Resumo rápido</h3><dl id="dashboard-resumo"><dt>Modo</dt><dd>Aguardar dados</dd></dl></aside>
 </div>
 </section>
-<section class="p plant-banner" aria-labelledby="plantas-titulo">
+<section id="plantas" class="p plant-banner" aria-labelledby="plantas-titulo">
 <div class="plant-banner-heading"><div><h2 id="plantas-titulo">Macrófitas em destaque</h2><p>Espécies vegetais utilizadas em filtros plantados para tratamento de efluentes.</p></div></div>
 <div class="plant-gallery">
 <figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/arundo-donax.jpg" alt="Arundo donax, caniço gigante fotografado em Angola" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Arundo donax</strong><span>Caniço-gigante · Bengo, Angola</span></figcaption></figure>
@@ -85,7 +85,7 @@ body.devis main>:not(#fatura){display:none!important}body.devis #fatura{display:
 </div>
 <p class="photo-credit">Fotografias e espécies: tese de referência, figuras 24, 48 e 49; recortes da prancha de espécies locais.</p>
 </section>
-<section class="p">
+<section id="modulos" class="p">
 <h2>Módulos de dimensionamento</h2>
 <div class="quick-grid">
 <a class="quick-card" href="#fv1"><strong>Filtro vertical · 1.º andar</strong><span>DCO, DBO₅, MES, NTK e carga hidráulica.</span></a>
@@ -205,7 +205,7 @@ for(const id in campos)document.getElementById(id).innerHTML=campos[id].map(([k,
 function ir(){
  let id=location.hash.slice(1);const ps=[...document.querySelectorAll('.p')];
  if(!ps.some(p=>p.id===id))id='inicio';
- ps.forEach(p=>p.hidden=p.id!==id);
+ ps.forEach(p=>p.hidden=['inicio','plantas','modulos'].includes(p.id)?id!=='inicio':p.id!==id);
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelectorAll('nav details').forEach(d=>d.open=false);
  imp.hidden=id==='inicio';imp.textContent=id==='devis'?'Imprimir fatura / guardar em PDF':'Imprimir / guardar em PDF';document.body.classList.toggle('devis',id==='devis');
