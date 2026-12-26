@@ -1,0 +1,818 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1C2E571F-D17D-426A-9F77-0FF4B2EA7F45}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EngenhariaHidraulicaESA</RootNamespace>
+    <AssemblyName>EngenhariaHidraulicaESA</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Img_3120612172.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="FlashControlV71, Version=1.0.3187.32366, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Calcul\frmFHNME2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFHNME2.Designer.cs">
+      <DependentUpon>frmFHNME2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFHM2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFHM2.Designer.cs">
+      <DependentUpon>frmFHM2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre1.Designer.cs">
+      <DependentUpon>frmFiltre1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre2.Designer.cs">
+      <DependentUpon>frmFiltre2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre2Result.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre2Result.Designer.cs">
+      <DependentUpon>frmFiltre2Result.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreHorizontal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreHorizontal.Designer.cs">
+      <DependentUpon>frmFiltreHorizontal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreMesureFH2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreMesureFH2.Designer.cs">
+      <DependentUpon>frmFiltreMesureFH2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreMesureFV1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreMesureFV1.Designer.cs">
+      <DependentUpon>frmFiltreMesureFV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreMesureFV2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreMesureFV2.Designer.cs">
+      <DependentUpon>frmFiltreMesureFV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreSaida.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltreSaida.Designer.cs">
+      <DependentUpon>frmFiltreSaida.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFVNME1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFVNME1.Designer.cs">
+      <DependentUpon>frmFVNME1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFVNME2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFVNME2.Designer.cs">
+      <DependentUpon>frmFVNME2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFVME1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFVME1.Designer.cs">
+      <DependentUpon>frmFVME1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFVME2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFVME2.Designer.cs">
+      <DependentUpon>frmFVME2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmTuyau1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmTuyau1.Designer.cs">
+      <DependentUpon>frmTuyau1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="clsDevis.cs" />
+    <Compile Include="cryRapportFactureDevis1.cs">
+      <DependentUpon>cryRapportFactureDevis1.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="CryFacturaDevis.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CryFacturaDevis.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="CryFactureDevis1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CryFactureDevis1.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="cryRapportActiviteDevis.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>cryRapportActiviteDevis.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="cryRapportDevis.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>cryRapportDevis.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="cryRapportFactureDevis.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>cryRapportFactureDevis.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DS.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DS1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DS1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DS3.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DS3.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="EHeSA_BD1DataSet.cs">
+      <DependentUpon>EHeSA_BD1DataSet.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EHeSA_BD1DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EHeSA_BD1DataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FactureDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FactureDevis.Designer.cs">
+      <DependentUpon>FactureDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmActivite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmActivite.Designer.cs">
+      <DependentUpon>frmActivite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmActiviteDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmActiviteDevis.Designer.cs">
+      <DependentUpon>frmActiviteDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmActiviteDevis1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmActiviteDevis1.Designer.cs">
+      <DependentUpon>frmActiviteDevis1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmCompteur.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmCompteur.Designer.cs">
+      <DependentUpon>frmCompteur.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmConsDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConsDevis.Designer.cs">
+      <DependentUpon>frmConsDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmConsDevis1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConsDevis1.Designer.cs">
+      <DependentUpon>frmConsDevis1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDevis.Designer.cs">
+      <DependentUpon>frmDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmDégrilleur.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmDégrilleur.Designer.cs">
+      <DependentUpon>frmDégrilleur.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDevis1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDevis1.Designer.cs">
+      <DependentUpon>frmDevis1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFacruraDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFacruraDevis.Designer.cs">
+      <DependentUpon>frmFacruraDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmFiltre.Designer.cs">
+      <DependentUpon>frmFiltre.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmImpressionRegArive.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmImpressionRegArive.Designer.cs">
+      <DependentUpon>frmImpressionRegArive.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFV1Mesure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFV1Mesure.Designer.cs">
+      <DependentUpon>frmImpressionFV1Mesure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFVMesure2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFVMesure2.Designer.cs">
+      <DependentUpon>frmImpressionFVMesure2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFVNonMesure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFVNonMesure.Designer.cs">
+      <DependentUpon>frmImpressionFVNonMesure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFVNonMesure2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFVNonMesure2.Designer.cs">
+      <DependentUpon>frmImpressionFVNonMesure2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegardArrivee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegardArrivee.Designer.cs" />
+    <Compile Include="ImpressionCalcul\frmImpressionRegardArrivee1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegardArrivee1.Designer.cs" />
+    <Compile Include="ImpressionCalcul\frmImpressionRegardRepartition.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegardRepartition.Designer.cs" />
+    <Compile Include="ImpressionCalcul\frmImpressionRegardRepartition1111.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegardRepartition1111.Designer.cs">
+      <DependentUpon>frmImpressionRegardRepartition1111.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegArriveCylindre.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionRegArriveCylindre.Designer.cs">
+      <DependentUpon>frmImpressionRegArriveCylindre.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmRegardRepartitionCylindre.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmRegardRepartitionCylindre.Designer.cs">
+      <DependentUpon>frmRegardRepartitionCylindre.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Securite\frmFonction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Securite\frmFonction.Designer.cs">
+      <DependentUpon>frmFonction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Securite\frmFonctionnaire.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Securite\frmFonctionnaire.Designer.cs">
+      <DependentUpon>frmFonctionnaire.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFiltre.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionFiltre.Designer.cs">
+      <DependentUpon>frmImpressionFiltre.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionTuyau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmImpressionTuyau.Designer.cs">
+      <DependentUpon>frmImpressionTuyau.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Securite\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Securite\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmNoueInfiltration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\frmNoueInfiltration.Designer.cs">
+      <DependentUpon>frmNoueInfiltration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportDevis.Designer.cs">
+      <DependentUpon>frmRapportDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportFactureDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportFactureDevis.Designer.cs">
+      <DependentUpon>frmRapportFactureDevis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapportTypeActivite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRapportTypeActivite.Designer.cs">
+      <DependentUpon>frmRapportTypeActivite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRechercheActivite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRechercheActivite.Designer.cs">
+      <DependentUpon>frmRechercheActivite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRechercheFonction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRechercheFonction.Designer.cs">
+      <DependentUpon>frmRechercheFonction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRechercheFonctionnaire.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRechercheFonctionnaire.Designer.cs">
+      <DependentUpon>frmRechercheFonctionnaire.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRechercheTypeActivite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRechercheTypeActivite.Designer.cs">
+      <DependentUpon>frmRechercheTypeActivite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmRegardRepartition.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmRegardRepartition.Designer.cs">
+      <DependentUpon>frmRegardRepartition.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmRegArrive.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmRegArrive.Designer.cs">
+      <DependentUpon>frmRegArrive.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmSiphonAutoAmorcant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmSiphonAutoAmorcant.Designer.cs">
+      <DependentUpon>frmSiphonAutoAmorcant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calcul\frmTuyau_111.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calcul\frmTuyau_111.Designer.cs">
+      <DependentUpon>frmTuyau_111.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPrincipal.Designer.cs">
+      <DependentUpon>frmPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTypeActivite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTypeActivite.Designer.cs">
+      <DependentUpon>frmTypeActivite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Securite\frmUtilisateur.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Securite\frmUtilisateur.Designer.cs">
+      <DependentUpon>frmUtilisateur.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImpressionCalcul\ImpressionNoueInfiltration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImpressionCalcul\ImpressionNoueInfiltration.Designer.cs">
+      <DependentUpon>ImpressionNoueInfiltration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RechercheActiviteDevis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RechercheActiviteDevis.Designer.cs">
+      <DependentUpon>RechercheActiviteDevis.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Calcul\frmFHNME2.resx">
+      <DependentUpon>frmFHNME2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFHM2.resx">
+      <DependentUpon>frmFHM2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltre1.resx">
+      <DependentUpon>frmFiltre1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltre2.resx">
+      <DependentUpon>frmFiltre2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltre2Result.resx">
+      <DependentUpon>frmFiltre2Result.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltreHorizontal.resx">
+      <DependentUpon>frmFiltreHorizontal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltreMesureFH2.resx">
+      <DependentUpon>frmFiltreMesureFH2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltreMesureFV1.resx">
+      <DependentUpon>frmFiltreMesureFV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltreMesureFV2.resx">
+      <DependentUpon>frmFiltreMesureFV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltreSaida.resx">
+      <DependentUpon>frmFiltreSaida.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFVNME1.resx">
+      <DependentUpon>frmFVNME1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFVNME2.resx">
+      <DependentUpon>frmFVNME2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFVME1.resx">
+      <DependentUpon>frmFVME1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFVME2.resx">
+      <DependentUpon>frmFVME2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmTuyau1.resx">
+      <DependentUpon>frmTuyau1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="cryRapportFactureDevis1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>cryRapportFactureDevis1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CryFacturaDevis.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CryFacturaDevis.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CryFactureDevis1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CryFactureDevis1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="cryRapportActiviteDevis.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>cryRapportActiviteDevis.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="cryRapportDevis.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>cryRapportDevis.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="cryRapportFactureDevis.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>cryRapportFactureDevis.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacturaDevis.rdlc" />
+    <EmbeddedResource Include="FactureDevis.resx">
+      <DependentUpon>FactureDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmActivite.resx">
+      <DependentUpon>frmActivite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmActiviteDevis.resx">
+      <DependentUpon>frmActiviteDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmActiviteDevis1.resx">
+      <DependentUpon>frmActiviteDevis1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmCompteur.resx">
+      <DependentUpon>frmCompteur.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmConsDevis.resx">
+      <DependentUpon>frmConsDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDevis.resx">
+      <DependentUpon>frmDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmDégrilleur.resx">
+      <DependentUpon>frmDégrilleur.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDevis1.resx">
+      <DependentUpon>frmDevis1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFacruraDevis.resx">
+      <DependentUpon>frmFacruraDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmFiltre.resx">
+      <DependentUpon>frmFiltre.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmImpressionRegArive.resx">
+      <DependentUpon>frmImpressionRegArive.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionFV1Mesure.resx">
+      <DependentUpon>frmImpressionFV1Mesure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionFVMesure2.resx">
+      <DependentUpon>frmImpressionFVMesure2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionFVNonMesure.resx">
+      <DependentUpon>frmImpressionFVNonMesure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionFVNonMesure2.resx">
+      <DependentUpon>frmImpressionFVNonMesure2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionRegardArrivee.resx" />
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionRegardArrivee1.resx" />
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionRegardRepartition.resx" />
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionRegardRepartition1111.resx">
+      <DependentUpon>frmImpressionRegardRepartition1111.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionRegArriveCylindre.resx">
+      <DependentUpon>frmImpressionRegArriveCylindre.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmRegardRepartitionCylindre.resx">
+      <DependentUpon>frmRegardRepartitionCylindre.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFHMesure.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFHNonMesure.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFHNonMesure1.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFVMesure.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFVMesure2.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFVMesure2_actuel.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFVNonMesure.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFVNonMesure2.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionRegardArrive.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionRegardArrivee1.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionRegardRepartition.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionRegardRepartition1.rdlc" />
+    <EmbeddedResource Include="Securite\frmFonction.resx">
+      <DependentUpon>frmFonction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Securite\frmFonctionnaire.resx">
+      <DependentUpon>frmFonctionnaire.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionFiltre.resx">
+      <DependentUpon>frmImpressionFiltre.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmImpressionTuyau.resx">
+      <DependentUpon>frmImpressionTuyau.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Securite\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\frmNoueInfiltration.resx">
+      <DependentUpon>frmNoueInfiltration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportDevis.resx">
+      <DependentUpon>frmRapportDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportFactureDevis.resx">
+      <DependentUpon>frmRapportFactureDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapportTypeActivite.resx">
+      <DependentUpon>frmRapportTypeActivite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRechercheActivite.resx">
+      <DependentUpon>frmRechercheActivite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRechercheFonction.resx">
+      <DependentUpon>frmRechercheFonction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRechercheFonctionnaire.resx">
+      <DependentUpon>frmRechercheFonctionnaire.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRechercheTypeActivite.resx">
+      <DependentUpon>frmRechercheTypeActivite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmRegardRepartition.resx">
+      <DependentUpon>frmRegardRepartition.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmRegArrive.resx">
+      <DependentUpon>frmRegArrive.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmSiphonAutoAmorcant.resx">
+      <DependentUpon>frmSiphonAutoAmorcant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calcul\frmTuyau_111.resx">
+      <DependentUpon>frmTuyau_111.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPrincipal.resx">
+      <DependentUpon>frmPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTypeActivite.resx">
+      <DependentUpon>frmTypeActivite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Securite\frmUtilisateur.resx">
+      <DependentUpon>frmUtilisateur.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionDegrilleur.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionFiltre.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionNoueInfiltration.resx">
+      <DependentUpon>ImpressionNoueInfiltration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionNouInfiltration.rdlc" />
+    <EmbeddedResource Include="ImpressionCalcul\ImpressionTuyau.rdlc" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="RechercheActiviteDevis.resx">
+      <DependentUpon>RechercheActiviteDevis.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="DS.xsc">
+      <DependentUpon>DS.xsd</DependentUpon>
+    </None>
+    <None Include="DS.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DS.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DS.xss">
+      <DependentUpon>DS.xsd</DependentUpon>
+    </None>
+    <None Include="DS1.xsc">
+      <DependentUpon>DS1.xsd</DependentUpon>
+    </None>
+    <None Include="DS1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DS1.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DS1.xss">
+      <DependentUpon>DS1.xsd</DependentUpon>
+    </None>
+    <None Include="DS3.xsc">
+      <DependentUpon>DS3.xsd</DependentUpon>
+    </None>
+    <None Include="DS3.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DS3.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DS3.xss">
+      <DependentUpon>DS3.xsd</DependentUpon>
+    </None>
+    <None Include="EHeSA_BD1DataSet.xsc">
+      <DependentUpon>EHeSA_BD1DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="EHeSA_BD1DataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>EHeSA_BD1DataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="EHeSA_BD1DataSet.xss">
+      <DependentUpon>EHeSA_BD1DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Application_Blueprint.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Chart_Graph_Descending.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Archive.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Calendar_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Checkmark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Wooden_Box.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Wooden_Box2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Blueprint_Blog.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Clock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Colors.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Error.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BLL\BLL.csproj">
+      <Project>{10a2967f-a34d-4346-882c-dea900035968}</Project>
+      <Name>BLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CAD\CAD.csproj">
+      <Project>{58686a99-a8a0-4576-8f73-f13961bdedb8}</Project>
+      <Name>CAD</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Roseau feirra 2019.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Img_3120612172.ico" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

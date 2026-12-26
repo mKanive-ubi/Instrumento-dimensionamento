@@ -1,0 +1,21 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Temporary Office files
+~$*
+*.tmp
+
+# Package and debug artifacts
+packages/
+TestResults/
+*.cache
+*.pdb
+*.exe.config
