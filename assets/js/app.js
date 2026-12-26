@@ -57,9 +57,9 @@ es:{
 'DCO':'DQO','DBO5':'DBO₅','MES':'SST','NTK':'NTK','Superfície segundo DCO':'Área según DQO','Superfície segundo DBO5':'Área según DBO₅','Superfície segundo MES':'Área según SST','Superfície segundo NTK':'Área según NTK'
 }
 };
-Object.assign(traducoesExtras.en,{'Outra (escrever ao lado)':'Other (enter below)'});
-Object.assign(traducoesExtras.fr,{'Outra (escrever ao lado)':'Autre (saisir ci-dessous)'});
-Object.assign(traducoesExtras.es,{'Outra (escrever ao lado)':'Otra (escribir abajo)'});
+Object.assign(traducoesExtras.en,{'Outra (escrever ao lado)':'Other (enter below)','Calcular':'Calculate','todos os valores devem ser positivos':'all values must be positive'});
+Object.assign(traducoesExtras.fr,{'Outra (escrever ao lado)':'Autre (saisir ci-dessous)','Calcular':'Calculer','todos os valores devem ser positivos':'toutes les valeurs doivent être positives'});
+Object.assign(traducoesExtras.es,{'Outra (escrever ao lado)':'Otra (escribir abajo)','Calcular':'Calcular','todos os valores devem ser positivos':'todos deben ser valores positivos'});
 Object.assign(traducoesExtras.en,{
 'Número de tubos':'Number of pipes','Caudal por tubo':'Flow per pipe','Diâmetro calculado':'Calculated diameter','Diâmetro normalizado':'Standardized diameter','Secção plena':'Full-flow area','Velocidade a secção plena':'Full-flow velocity','Caudal a secção plena':'Full-flow rate','Velocidade de escoamento':'Flow velocity','Altura de água':'Water depth','Caudal de ponta da rede (m³/s)':'Network peak flow (m³/s)','Lado do compartimento':'Cell side','Volume por compartimento':'Volume per cell','Tempo de retenção (camada saturada de 0,50 m)':'Retention time (0.50 m saturated layer)','valores positivos':'positive values','Outras atividades':'Other activities','plantas':'plants','dias':'days','EH':'PE',', a lista detalhada traz a unidade e o preço de referência.':', the itemized list includes units and reference prices.'
 });
@@ -179,7 +179,7 @@ function naoMedido(){
  rmh.innerHTML=r?linhas([['Superfície total necessária',n(r.St,1)+' m²'],['Total adotado',n(r.At)+' m²'+(r.At<r.St?' (INSUFICIENTE)':'')],['Superfície por EH',n(r.EH)+' m²/EH'],['Tempo de retenção',n(r.Ts)+' dias'],['Carga orgânica',n(r.carga)+' g/m²/d'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...linhasFH(r)]):linhas([['Verifique os dados','valores positivos']]);
 }
 function linhasFH(r){return [['Comprimento de cada compartimento',n(r.comp)+' m'],['Largura de cada compartimento',n(r.larg)+' m'],['Carga na secção transversal',n(r.transv,1)+' g/m²/d'+(r.transv>=250?' (EXCESSIVA)':'')],['Volume da camada saturada (0,50 m)',n(r.Vs,1)+' m³'],['Volume da camada de transição (0,10 m)',n(r.Vc-r.Vs,1)+' m³'],['Volume por compartimento',n(r.Vc,1)+' m³'],['Volume total (2 compartimentos)',n(2*r.Vc,1)+' m³']]}
-function ler(id){const o={};for(const el of document.getElementById(id).elements){o[el.name]=Number(el.value);if(el.name=="tipo")continue;if(!(o[el.name]>0&&isFinite(o[el.name]))||(el.name=='ang'&&o[el.name]>90))return null}return o}
+function ler(id){const o={};for(const el of document.getElementById(id).elements){if(!el.name)continue;o[el.name]=Number(el.value);if(el.name=="tipo")continue;if(!(o[el.name]>0&&isFinite(o[el.name]))||(el.name=='ang'&&o[el.name]>90))return null}return o}
 function calc(){
  const erro=linhas([['Verifique os dados','todos os valores devem ser positivos (inclinação até 90°)']]);
  let x=ler('d');
@@ -195,13 +195,39 @@ function calc(){
  if(x){const r=filtro2(x);r2.innerHTML=linhas([...Object.keys(r.M).map(k=>[`${k} à saída do 1.º andar`,`${n(r.M[k],1)} g/d (${n(r.M[k]/x.Q)} mg/L)`]),...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)])}else r2.innerHTML=erro;
 }
 for(const id in campos)document.getElementById(id).innerHTML=campos[id].map(([k,t,v])=>`<label>${t}<input name="${k}" type="number" step="any" value="${v}"></label>`).join('')+(id=='f'?'<label>Cargas de referência<select name="ref"><option value="2">Mínimas (como no programa)</option><option value="1">Recomendadas (tese)</option></select></label>':'');
+function resultadoPorId(id){return [...document.querySelectorAll('[data-resultado]')].find(resultado=>resultado.dataset.resultado===id)}
+function atualizarBotaoImprimir(){
+ const id=location.hash.slice(1)||'inicio',resultado=resultadoPorId(id);
+ imp.hidden=id==='devis'?false:!resultado||resultado.hidden;
+}
+function esconderResultado(id){
+ const resultado=resultadoPorId(id);
+ if(resultado)resultado.hidden=true;
+ if(id==='fv1'){const segundo=resultadoPorId('fv2');if(segundo)segundo.hidden=true}
+ if(id==='nm-fv1'){const segundo=resultadoPorId('nm-fv2');if(segundo)segundo.hidden=true}
+ atualizarBotaoImprimir();
+}
+function calcularModulo(id){
+ switch(id){
+  case 'degrilleur':case 'fv1':case 'fv2':case 'fh':case 'tubos':calc();break;
+  case 'nm-fv1':case 'nm-fv2':case 'nm-fh':naoMedido();break;
+  case 'chegada':case 'reparticao':case 'noue':caixas();break;
+  default:throw new Error(`Módulo de cálculo desconhecido: ${id}`);
+ }
+ const resultado=resultadoPorId(id);
+ if(!resultado)throw new Error(`Área de resultados não encontrada: ${id}`);
+ resultado.hidden=false;
+ aplicarIdioma(resultado);
+ atualizarBotaoImprimir();
+}
 function ir(){
  let id=location.hash.slice(1);const ps=[...document.querySelectorAll('.p')];
  if(!ps.some(p=>p.id===id))id='inicio';
  ps.forEach(p=>p.hidden=['inicio','plantas','modulos'].includes(p.id)?id!=='inicio':p.id!==id);
+ document.querySelectorAll('.resultado-calculo').forEach(resultado=>{resultado.hidden=true});
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelectorAll('nav details').forEach(d=>d.open=false);
- imp.hidden=id==='inicio';imp.textContent=id==='devis'?'Imprimir fatura / guardar em PDF':'Imprimir / guardar em PDF';document.body.classList.toggle('devis',id==='devis');
+ imp.textContent=id==='devis'?'Imprimir fatura / guardar em PDF':'Imprimir / guardar em PDF';document.body.classList.toggle('devis',id==='devis');atualizarBotaoImprimir();
 }
 imp.addEventListener('click',()=>{orc();aplicarIdioma();print()});
 addEventListener('afterprint',limparFormularioAtivo);
@@ -209,7 +235,13 @@ t.insertAdjacentHTML('afterbegin','<label>Tipo de tubagem<select name="tipo">'+t
 for(const f of document.querySelectorAll('.cx')){
  f.innerHTML='<label>Forma<select name="forma"><option value="c">Cilíndrica</option><option value="r">Retangular</option></select></label>'+[['D','Diâmetro (m), cilíndrica'],['L','Comprimento (m), retangular'],['W','Largura (m), retangular'],['h','Altura (m)']].map(([k,v])=>`<label>${v}<input name="${k}" type="number" step="any" min="0"></label>`).join('');
 }
-const caixas=()=>{for(const f of document.querySelectorAll('.cx')){const g=k=>Number(f.elements[k].value),V=(f.elements.forma.value=='c'?Math.PI*g('D')**2/4:g('L')*g('W'))*g('h');document.getElementById('r-'+f.id.slice(2)).innerHTML=V>0&&isFinite(V)?linhas([['Volume',n(V)+' m³']]):''}};
+const caixas=()=>{
+ const erro=linhas([['Verifique os dados','todos os valores devem ser positivos']]);
+ for(const f of document.querySelectorAll('.cx')){
+  const g=k=>Number(f.elements[k].value),V=(f.elements.forma.value=='c'?Math.PI*g('D')**2/4:g('L')*g('W'))*g('h');
+  document.getElementById('r-'+f.id.slice(2)).innerHTML=V>0&&isFinite(V)?linhas([['Volume',n(V)+' m³']]):erro;
+ }
+};
 const itens=[];
 const catalogo=[["Preparação e terraplenagem","Levantamento topográfico","ha",182027],["Preparação e terraplenagem","Estaleiro, desmatação, decapagem e drenagem do terreno","m³",3143],["Preparação e terraplenagem","Terraplenagem em massa","m³",11225],["Preparação e terraplenagem","Escavação de valas para tubagens","m³",13470],["Preparação e terraplenagem","Evacuação de terras sobrantes","m³",1796],["Preparação e terraplenagem","Caminho de acesso e áreas de circulação","un",215520],["Canalizações","Tubagem PVC DN63, fornecimento e assentamento","m",3143],["Canalizações","Tubagem PVC DN125, fornecimento e assentamento","m",8082],["Maçonaria e equipamentos anexos","Caixas de distribuição, recolha, visita e sifonagem","un",2155200],["Maçonaria e equipamentos anexos","Canal de gradagem, dégrilleur e medidor Venturi","un",1234750],["Impermeabilização","Geomembrana PEAD 1,5 mm com geotêxtil","m²",17960],["Enchimento FV 1.º andar","Material drenante 2/8, 0,50 m","m³",674],["Enchimento FV 1.º andar","Material drenante 3/20, 0,15 m","m³",674],["Enchimento FV 1.º andar","Material drenante 20/60, 0,25 m","m³",898],["Enchimento FV 1.º andar","Argila, espalhamento e compactação","m³",674],["Enchimento FV 1.º andar","Distribuição em inox DN40 e DN32","m",11494],["Enchimento FV 1.º andar","Placas anti-escavação em betão","un",22450],["Enchimento FV 1.º andar","Drenos PEAD DN110 e DN125","m",8082],["Enchimento FV 1.º andar","Tubos de ventilação DN100 e DN65","m",84897],["Enchimento FV 1.º andar","Chapéus de ventilação em inox","un",44900],["Enchimento FV 2.º andar","Areia siliciosa de aluvião, 0,30 m","m³",4490],["Enchimento FV 2.º andar","Material drenante 5/10, 0,15 m","m³",674],["Enchimento FV 2.º andar","Material drenante 20/40, 0,25 m","m³",898],["Enchimento FV 2.º andar","Distribuição em inox DN50 e DN32","m",21952],["Enchimento FV 2.º andar","Suportes em inox para tubos de repartição","un",26940],["Equipamentos diversos","Descarregador (trop-plein) em betão armado","un",314300],["Equipamentos diversos","Canal Venturi","un",359200],["Equipamentos diversos","Sifão auto-ferrante","un",2155200],["Equipamentos diversos","Arrelvamento de taludes e envolvente","un",224500],["Equipamentos diversos","Plantação (macrófitas)","m²",674],["Equipamentos diversos","Válvula antirretorno DN63","un",538800],["Equipamentos diversos","Vedação e portão","un",449000],["Equipamentos diversos","Tampas, arranjos exteriores e diversos","un",291850]];
 const sel=o.elements.sel;
@@ -253,17 +285,18 @@ function limparFormularioAtivo(){
  esvaziarSecao(id);
  if(id==='fv2')esvaziarSecao('fv1');
  if(id==='nm-fv2')esvaziarSecao('nm-fv1');
- calc();naoMedido();caixas();aplicarIdioma();
+ calc();naoMedido();caixas();
+ document.querySelectorAll('.resultado-calculo').forEach(resultado=>{resultado.hidden=true});
+ atualizarBotaoImprimir();aplicarIdioma();
 }
 add.addEventListener('click',()=>{const e=o.elements,x=e.sel.value!==''?catalogo[e.sel.value]:null,texto=x?x[1]:e.outra.value.trim();if(!texto){msg.textContent='Escolha uma atividade ou escreva outra.';return}if(!o.reportValidity())return;itens.push({c:x?x[0]:'',a:texto,u:e.u.value,q:Number(e.q.value),pu:Number(e.pu.value)});o.reset();orc()});
 del.addEventListener('click',()=>{itens.pop();orc()});
 o.addEventListener('submit',e=>e.preventDefault());
-addEventListener('input',()=>{caixas();orc()});orc();
+document.getElementById('devis').addEventListener('input',orc);orc();
 const campo=(k,t,v='')=>`<label>${t}<input name="${k}" type="number" step="any" value="${v}"></label>`;
 m.innerHTML=[['P','População (EH)'],['Q','Caudal médio diário (m³/d)'],['DCO','CQO (g/EH/d)'],['DBO','CBO₅ (g/EH/d)'],['MES','SST (g/EH/d)'],['NTK','NTK (g/EH/d)']].map(([k,t])=>campo(k,t)).join('')+campo('lame','Lâmina de água (m)',0.03);
 mh.innerHTML=campos.h.map(([k,t,v])=>campo(k,t,['P','Q'].includes(k)?'':k=='DBOeh'?50:v)).join('');
 for(const f of [document.getElementById('h'),mh])f.insertAdjacentHTML('afterbegin','<label>Dimensões<select name="modo"><option value="1">Automáticas</option><option value="2">Manuais</option></select></label>');
-addEventListener('input',calc);addEventListener('input',naoMedido);calc();naoMedido();
 const CHAVE='systemehesa-orcamentos';
 const limpar=o=>o&&Array.isArray(o.itens)&&o.itens.every(i=>i&&typeof i.a=='string'&&typeof i.u=='string'&&[i.q,i.pu].every(v=>Number.isFinite(v)&&v>=0))?{nome:String(o.nome||'').slice(0,80),cambio:String(o.cambio||''),cliente:String(o.cliente||'').slice(0,80),projeto:String(o.projeto||'').slice(0,80),emissor:String(o.emissor||'').slice(0,80),iva:String(o.iva??14),itens:o.itens.map(({c,a,u,q,pu})=>({c:String(c||''),a,u,q,pu}))}:null;
 function todos(){const t=localStorage.getItem(CHAVE);const v=t?JSON.parse(t):[];if(!Array.isArray(v))throw 0;return v.map(limpar).filter(Boolean)}
@@ -281,4 +314,13 @@ apagar.addEventListener('click',()=>{const k=lista.value;if(!k||!confirmar('a'+k
 exportar.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(atual())],{type:'application/json'}));a.download='orcamento.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 importar.addEventListener('change',async()=>{const f=importar.files[0];if(!f)return;try{if(f.size>1e6)throw 0;const o=limpar(JSON.parse(await f.text()));if(!o)throw 0;carregar(o);msg.textContent='Ficheiro importado. Clique em Guardar para o manter.'}catch{msg.textContent='Ficheiro inválido.'}importar.value=''});
 mostrarLista();
-addEventListener('hashchange',ir);addEventListener('input',calc);calc();ir();aplicarIdioma();
+document.querySelectorAll('form[data-calculo]').forEach(form=>{
+ const id=form.dataset.calculo,botao=document.createElement('button');
+ botao.type='submit';botao.className='calcular';botao.textContent='Calcular';
+ form.append(botao);
+ form.addEventListener('submit',evento=>{evento.preventDefault();calcularModulo(id)});
+ form.addEventListener('input',()=>esconderResultado(id));
+ form.addEventListener('change',()=>esconderResultado(id));
+});
+document.querySelectorAll('[data-calcular]').forEach(botao=>botao.addEventListener('click',()=>calcularModulo(botao.dataset.calcular)));
+addEventListener('hashchange',ir);ir();aplicarIdioma();

@@ -44,9 +44,65 @@
 </div>
 <p class="status">Valores de projeto devem ser validados por profissional habilitado antes da construção.</p>
 </section>
-<section id="degrilleur" class="p"><h2>Dégrilleur (grelha manual)</h2><form id="d" class="g"></form><table id="rd"></table></section>
-<section id="fv1" class="p"><h2>Filtro vertical, 1.º andar (efluente medido)</h2><form id="f" class="g"></form><table id="rf"></table></section>
-<section id="fv2" class="p"><h2>Filtro vertical 2.º andar (medido)</h2><p>Usa os dados do <a href="#fv1">1.º andar</a>.</p><table id="r2"></table></section><section id="fh" class="p"><h2>Filtro horizontal (medido), após reator UASB</h2><form id="h" class="g"></form><table id="rh"></table></section><section id="nm-fv1" class="p"><h2>Filtro vertical 1.º andar (não medido)</h2><p>Introduza as cargas por habitante adotadas no projeto.</p><form id="m" class="g"></form><table id="rm1"></table></section><section id="nm-fv2" class="p"><h2>Filtro vertical 2.º andar (não medido)</h2><p>Usa os dados do <a href="#nm-fv1">1.º andar não medido</a>.</p><table id="rm2"></table></section><section id="nm-fh" class="p"><h2>Filtro horizontal (não medido)</h2><form id="mh" class="g"></form><table id="rmh"></table></section><section id="tubos" class="p"><h2>Tubagens</h2><form id="t" class="g"></form><table id="rt"></table></section><section id="chegada" class="p"><h2>Caixa de chegada</h2><form id="c-chegada" class="g cx"></form><table id="r-chegada"></table></section><section id="reparticao" class="p"><h2>Caixa de repartição</h2><form id="c-reparticao" class="g cx"></form><table id="r-reparticao"></table></section><section id="noue" class="p"><h2>Vala de infiltração</h2><form id="c-noue" class="g cx"></form><table id="r-noue"></table></section><section id="atividades" class="p"><h2>Atividades</h2><ul><li>Levantamento topográfico</li><li>Terraplenagem</li><li>Impermeabilização</li><li>Enchimento (materiais filtrantes)</li><li>Plantação de macrófitas</li><li>Tubagens e acessórios</li><li>Caixas em betão</li></ul><p>No <a href="#devis">custo estimado</a>, a lista detalhada traz a unidade e o preço de referência.</p></section><section id="devis" class="p"><h2>Custo estimado</h2><div class="g"><label>Cliente<input id="cliente" maxlength="80"></label><label>Projeto / local<input id="projeto" maxlength="80"></label><label>Emitido por<input id="emissor" maxlength="80"></label><label>IVA (%)<input id="iva" type="number" min="0" step="any" value="14"></label></div><h3>Adicionar linha</h3><p>Os preços sugeridos são os da tese (2021). Atualize-os antes de usar.</p><form id="o" class="g"><label>Atividade<select name="sel"></select></label><label>Outra atividade<input name="outra" maxlength="120"></label><label>Unidade<input name="u" required></label><label>Quantidade<input name="q" type="number" step="any" min="0" required></label><label>Preço unitário (AOA)<input name="pu" type="number" step="any" min="0" required></label></form><button id="add">Adicionar</button> <button id="del">Retirar a última linha</button><table id="ro"></table><p><label>Câmbio (AOA por 1 €)<input id="cambio" type="number" step="any" min="0"></label></p><p id="tot"></p><h3>Orçamentos guardados</h3><p>Ficam apenas neste navegador. Exporte uma cópia de segurança.</p><div class="g"><label>Nome do orçamento<input id="nome" maxlength="80"></label><label>Guardados<select id="lista"></select></label></div><button id="gravar">Guardar</button> <button id="abrir">Abrir</button> <button id="apagar">Eliminar</button> <button id="exportar">Exportar ficheiro</button><p><label>Importar ficheiro<input id="importar" type="file" accept=".json"></label></p><p id="msg" role="status"></p></section>
+<section id="degrilleur" class="p">
+<h2>Dégrilleur (grelha manual)</h2>
+<form id="d" class="g" data-calculo="degrilleur"></form>
+<div class="resultado-calculo" data-resultado="degrilleur" hidden><table id="rd"></table></div>
+</section>
+<section id="fv1" class="p">
+<h2>Filtro vertical, 1.º andar (efluente medido)</h2>
+<form id="f" class="g" data-calculo="fv1"></form>
+<div class="resultado-calculo" data-resultado="fv1" hidden><table id="rf"></table></div>
+</section>
+<section id="fv2" class="p">
+<h2>Filtro vertical 2.º andar (medido)</h2>
+<p>Usa os dados do <a href="#fv1">1.º andar</a>.</p>
+<button class="calcular" type="button" data-calcular="fv2">Calcular</button>
+<div class="resultado-calculo" data-resultado="fv2" hidden><table id="r2"></table></div>
+</section>
+<section id="fh" class="p">
+<h2>Filtro horizontal (medido), após reator UASB</h2>
+<form id="h" class="g" data-calculo="fh"></form>
+<div class="resultado-calculo" data-resultado="fh" hidden><table id="rh"></table></div>
+</section>
+<section id="nm-fv1" class="p">
+<h2>Filtro vertical 1.º andar (não medido)</h2>
+<p>Introduza as cargas por habitante adotadas no projeto.</p>
+<form id="m" class="g" data-calculo="nm-fv1"></form>
+<div class="resultado-calculo" data-resultado="nm-fv1" hidden><table id="rm1"></table></div>
+</section>
+<section id="nm-fv2" class="p">
+<h2>Filtro vertical 2.º andar (não medido)</h2>
+<p>Usa os dados do <a href="#nm-fv1">1.º andar não medido</a>.</p>
+<button class="calcular" type="button" data-calcular="nm-fv2">Calcular</button>
+<div class="resultado-calculo" data-resultado="nm-fv2" hidden><table id="rm2"></table></div>
+</section>
+<section id="nm-fh" class="p">
+<h2>Filtro horizontal (não medido)</h2>
+<form id="mh" class="g" data-calculo="nm-fh"></form>
+<div class="resultado-calculo" data-resultado="nm-fh" hidden><table id="rmh"></table></div>
+</section>
+<section id="tubos" class="p">
+<h2>Tubagens</h2>
+<form id="t" class="g" data-calculo="tubos"></form>
+<div class="resultado-calculo" data-resultado="tubos" hidden><table id="rt"></table></div>
+</section>
+<section id="chegada" class="p">
+<h2>Caixa de chegada</h2>
+<form id="c-chegada" class="g cx" data-calculo="chegada"></form>
+<div class="resultado-calculo" data-resultado="chegada" hidden><table id="r-chegada"></table></div>
+</section>
+<section id="reparticao" class="p">
+<h2>Caixa de repartição</h2>
+<form id="c-reparticao" class="g cx" data-calculo="reparticao"></form>
+<div class="resultado-calculo" data-resultado="reparticao" hidden><table id="r-reparticao"></table></div>
+</section>
+<section id="noue" class="p">
+<h2>Vala de infiltração</h2>
+<form id="c-noue" class="g cx" data-calculo="noue"></form>
+<div class="resultado-calculo" data-resultado="noue" hidden><table id="r-noue"></table></div>
+</section>
+<section id="atividades" class="p"><h2>Atividades</h2><ul><li>Levantamento topográfico</li><li>Terraplenagem</li><li>Impermeabilização</li><li>Enchimento (materiais filtrantes)</li><li>Plantação de macrófitas</li><li>Tubagens e acessórios</li><li>Caixas em betão</li></ul><p>No <a href="#devis">custo estimado</a>, a lista detalhada traz a unidade e o preço de referência.</p></section><section id="devis" class="p"><h2>Custo estimado</h2><div class="g"><label>Cliente<input id="cliente" maxlength="80"></label><label>Projeto / local<input id="projeto" maxlength="80"></label><label>Emitido por<input id="emissor" maxlength="80"></label><label>IVA (%)<input id="iva" type="number" min="0" step="any" value="14"></label></div><h3>Adicionar linha</h3><p>Os preços sugeridos são os da tese (2021). Atualize-os antes de usar.</p><form id="o" class="g"><label>Atividade<select name="sel"></select></label><label>Outra atividade<input name="outra" maxlength="120"></label><label>Unidade<input name="u" required></label><label>Quantidade<input name="q" type="number" step="any" min="0" required></label><label>Preço unitário (AOA)<input name="pu" type="number" step="any" min="0" required></label></form><button id="add">Adicionar</button> <button id="del">Retirar a última linha</button><table id="ro"></table><p><label>Câmbio (AOA por 1 €)<input id="cambio" type="number" step="any" min="0"></label></p><p id="tot"></p><h3>Orçamentos guardados</h3><p>Ficam apenas neste navegador. Exporte uma cópia de segurança.</p><div class="g"><label>Nome do orçamento<input id="nome" maxlength="80"></label><label>Guardados<select id="lista"></select></label></div><button id="gravar">Guardar</button> <button id="abrir">Abrir</button> <button id="apagar">Eliminar</button> <button id="exportar">Exportar ficheiro</button><p><label>Importar ficheiro<input id="importar" type="file" accept=".json"></label></p><p id="msg" role="status"></p></section>
 <div id="fatura"></div>
 <button id="imp">Imprimir ou guardar em PDF</button>
 <footer>

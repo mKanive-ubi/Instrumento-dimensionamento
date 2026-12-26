@@ -18,3 +18,7 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 - SQL Server
 - Crystal Reports e RDLC
 - HTML, CSS e JavaScript (GitHub Pages)
+
+## Utilização da aplicação web
+
+Nos módulos de cálculo, preencha os campos e clique em **Calcular** para mostrar os resultados. O botão de impressão fica disponível após o cálculo; alterar os dados volta a ocultar o resultado até um novo cálculo.
