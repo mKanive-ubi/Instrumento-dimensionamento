@@ -72,6 +72,24 @@ Object.assign(traducoesExtras.es,{
 Object.assign(traducoesExtras.en,{'Lâmina de água (m)':'Water depth (m)','NTK (g/EH/d)':'TKN (g/PE/d)','IVA':'VAT'});
 Object.assign(traducoesExtras.fr,{'Lâmina de água (m)':'Lame d’eau (m)','NTK (g/EH/d)':'NTK (g/EH/j)','IVA':'TVA'});
 Object.assign(traducoesExtras.es,{'Lâmina de água (m)':'Altura de agua (m)','NTK (g/EH/d)':'NTK (g/HE/d)','IVA':'IVA'});
+Object.assign(traducoesExtras.en,{
+'Aplicação modular':'Modular application','Abra cada componente numa página própria. Os dados necessários para a segunda etapa são partilhados entre páginas neste navegador.':'Open each component on its own page. Data needed for the second stage is shared between pages in this browser.','Escolher módulo':'Choose a module','Filtro vertical · 1.º andar medido':'Vertical filter · stage 1 (measured)','Filtro vertical · 2.º andar medido':'Vertical filter · stage 2 (measured)','Filtro horizontal · medido':'Horizontal filter (measured)','Filtro vertical · 1.º andar não medido':'Vertical filter · stage 1 (estimated)','Filtro vertical · 2.º andar não medido':'Vertical filter · stage 2 (estimated)','Filtro horizontal · não medido':'Horizontal filter (estimated)','Dimensione a grelha manual de entrada do sistema.':'Size the system inlet manual screen.','Dimensione o primeiro andar com dados medidos de qualidade do efluente.':'Size the first stage using measured effluent quality data.','O cálculo usa os dados guardados na página do primeiro andar medido.':'This calculation uses data saved on the measured first-stage page.','Dimensione os compartimentos horizontais com os dados medidos do efluente.':'Size the horizontal cells using measured effluent data.','Informe população, caudal e cargas por habitante adotadas no projeto.':'Enter the population, flow and per-capita loads assumed for the design.','O cálculo usa os dados guardados na página do primeiro andar não medido.':'This calculation uses data saved on the estimated first-stage page.','Dimensione o filtro horizontal com as cargas por habitante definidas para o projeto.':'Size the horizontal filter using the per-capita loads set for the design.','Calcule o diâmetro, o caudal e as condições de escoamento das tubagens.':'Calculate pipe diameter, flow and flow conditions.','Calcule o volume geométrico da caixa de chegada.':'Calculate the inlet chamber geometric volume.','Calcule o volume geométrico da caixa de repartição.':'Calculate the distribution chamber geometric volume.','Calcule o volume geométrico da vala de infiltração.':'Calculate the infiltration trench geometric volume.','Este cálculo usa os dados guardados da etapa anterior: ':'This calculation uses data saved from the previous stage: ','Calcule primeiro a etapa anterior nesta aplicação.':'Calculate the previous stage first in this application.','Dados incompletos':'Incomplete data','Não foi possível ler os dados da etapa anterior.':'Could not read the previous stage data.'
+});
+Object.assign(traducoesExtras.fr,{
+'Aplicação modular':'Application modulaire','Abra cada componente numa página própria. Os dados necessários para a segunda etapa são partilhados entre páginas neste navegador.':'Ouvrez chaque composant sur sa propre page. Les données nécessaires à la deuxième étape sont partagées entre les pages de ce navigateur.','Escolher módulo':'Choisir un module','Filtro vertical · 1.º andar medido':'Filtre vertical · 1er étage (mesuré)','Filtro vertical · 2.º andar medido':'Filtre vertical · 2e étage (mesuré)','Filtro horizontal · medido':'Filtre horizontal (mesuré)','Filtro vertical · 1.º andar não medido':'Filtre vertical · 1er étage (estimé)','Filtro vertical · 2.º andar não medido':'Filtre vertical · 2e étage (estimé)','Filtro horizontal · não medido':'Filtre horizontal (estimé)','Dimensione a grelha manual de entrada do sistema.':'Dimensionnez la grille manuelle à l’entrée du système.','Dimensione o primeiro andar com dados medidos de qualidade do efluente.':'Dimensionnez le premier étage à partir des mesures de qualité de l’effluent.','O cálculo usa os dados guardados na página do primeiro andar medido.':'Ce calcul utilise les données enregistrées sur la page du premier étage mesuré.','Dimensione os compartimentos horizontais com os dados medidos do efluente.':'Dimensionnez les compartiments horizontaux à partir des mesures de l’effluent.','Informe população, caudal e cargas por habitante adotadas no projeto.':'Saisissez la population, le débit et les charges par habitant retenus pour le projet.','O cálculo usa os dados guardados na página do primeiro andar não medido.':'Ce calcul utilise les données enregistrées sur la page du premier étage estimé.','Dimensione o filtro horizontal com as cargas por habitante definidas para o projeto.':'Dimensionnez le filtre horizontal à partir des charges par habitant définies pour le projet.','Calcule o diâmetro, o caudal e as condições de escoamento das tubagens.':'Calculez le diamètre, le débit et les conditions d’écoulement des canalisations.','Calcule o volume geométrico da caixa de chegada.':'Calculez le volume géométrique du regard d’arrivée.','Calcule o volume geométrico da caixa de repartição.':'Calculez le volume géométrique du regard de répartition.','Calcule o volume geométrico da vala de infiltração.':'Calculez le volume géométrique de la noue d’infiltration.','Este cálculo usa os dados guardados da etapa anterior: ':'Ce calcul utilise les données enregistrées à l’étape précédente : ','Calcule primeiro a etapa anterior nesta aplicação.':'Calculez d’abord l’étape précédente dans cette application.','Dados incompletos':'Données incomplètes','Não foi possível ler os dados da etapa anterior.':'Impossible de lire les données de l’étape précédente.'
+});
+Object.assign(traducoesExtras.es,{
+'Aplicação modular':'Aplicación modular','Abra cada componente numa página própria. Os dados necessários para a segunda etapa são partilhados entre páginas neste navegador.':'Abra cada componente en su propia página. Los datos necesarios para la segunda etapa se comparten entre páginas en este navegador.','Escolher módulo':'Elegir módulo','Filtro vertical · 1.º andar medido':'Filtro vertical · etapa 1 (medido)','Filtro vertical · 2.º andar medido':'Filtro vertical · etapa 2 (medido)','Filtro horizontal · medido':'Filtro horizontal (medido)','Filtro vertical · 1.º andar não medido':'Filtro vertical · etapa 1 (estimado)','Filtro vertical · 2.º andar não medido':'Filtro vertical · etapa 2 (estimado)','Filtro horizontal · não medido':'Filtro horizontal (estimado)','Dimensione a grelha manual de entrada do sistema.':'Dimensione la reja manual de entrada del sistema.','Dimensione o primeiro andar com dados medidos de qualidade do efluente.':'Dimensione la primera etapa con datos medidos de calidad del efluente.','O cálculo usa os dados guardados na página do primeiro andar medido.':'Este cálculo utiliza los datos guardados en la página de la primera etapa medida.','Dimensione os compartimentos horizontais com os dados medidos do efluente.':'Dimensione los compartimentos horizontales con los datos medidos del efluente.','Informe população, caudal e cargas por habitante adotadas no projeto.':'Indique la población, el caudal y las cargas por habitante utilizadas en el proyecto.','O cálculo usa os dados guardados na página do primeiro andar não medido.':'Este cálculo utiliza los datos guardados en la página de la primera etapa estimada.','Dimensione o filtro horizontal com as cargas por habitante definidas para o projeto.':'Dimensione el filtro horizontal con las cargas por habitante definidas para el proyecto.','Calcule o diâmetro, o caudal e as condições de escoamento das tubagens.':'Calcule el diámetro, el caudal y las condiciones de flujo de las tuberías.','Calcule o volume geométrico da caixa de chegada.':'Calcule el volumen geométrico de la cámara de llegada.','Calcule o volume geométrico da caixa de repartição.':'Calcule el volumen geométrico de la cámara de distribución.','Calcule o volume geométrico da vala de infiltração.':'Calcule el volumen geométrico de la zanja de infiltración.','Este cálculo usa os dados guardados da etapa anterior: ':'Este cálculo utiliza los datos guardados de la etapa anterior: ','Calcule primeiro a etapa anterior nesta aplicação.':'Calcule primero la etapa anterior en esta aplicación.','Dados incompletos':'Datos incompletos','Não foi possível ler os dados da etapa anterior.':'No se pudieron leer los datos de la etapa anterior.'
+});
+Object.assign(traducoesExtras.en,{
+'Orçamento':'Estimate','Módulos de cálculo':'Sizing modules','Uma ferramenta prática para dimensionar filtros verticais, horizontais, tubagens e componentes do tratamento, com valores iniciais fundamentados na tese de 2021.':'A practical tool for sizing vertical and horizontal filters, pipes and treatment components, with initial values based on the 2021 thesis.','Dimensionamento da grelha manual de entrada.':'Manual inlet screen sizing.','Dimensionamento com dados medidos de qualidade do efluente.':'Sizing using measured effluent quality data.','Dimensionamento com cargas por habitante.':'Sizing using per-capita loads.','Segunda etapa baseada nos dados não medidos.':'Second stage based on estimated data.','Dimensionamento por cargas de projeto.':'Sizing based on design loads.','Volume geométrico da caixa.':'Chamber geometric volume.','Volume geométrico da vala.':'Trench geometric volume.','Estimativa de custos e gestão de orçamentos guardados.':'Cost estimate and saved-estimate management.','Dados da etapa anterior não guardados':'Previous-stage data was not saved.','Verifique as permissões de armazenamento do navegador.':'Check your browser storage permissions.'
+});
+Object.assign(traducoesExtras.fr,{
+'Orçamento':'Devis','Módulos de cálculo':'Modules de dimensionnement','Uma ferramenta prática para dimensionar filtros verticais, horizontais, tubagens e componentes do tratamento, com valores iniciais fundamentados na tese de 2021.':'Un outil pratique pour dimensionner les filtres verticaux et horizontaux, les canalisations et les ouvrages annexes, avec des valeurs initiales issues de la thèse de 2021.','Dimensionamento da grelha manual de entrada.':'Dimensionnement de la grille manuelle d’entrée.','Dimensionamento com dados medidos de qualidade do efluente.':'Dimensionnement à partir des mesures de qualité de l’effluent.','Dimensionamento com cargas por habitante.':'Dimensionnement à partir des charges par habitant.','Segunda etapa baseada nos dados não medidos.':'Deuxième étape basée sur les données estimées.','Dimensionamento por cargas de projeto.':'Dimensionnement à partir des charges de conception.','Volume geométrico da caixa.':'Volume géométrique du regard.','Volume geométrico da vala.':'Volume géométrique de la noue.','Estimativa de custos e gestão de orçamentos guardados.':'Estimation des coûts et gestion des devis enregistrés.','Dados da etapa anterior não guardados':'Les données de l’étape précédente n’ont pas été enregistrées.','Verifique as permissões de armazenamento do navegador.':'Vérifiez les autorisations de stockage du navigateur.'
+});
+Object.assign(traducoesExtras.es,{
+'Orçamento':'Presupuesto','Módulos de cálculo':'Módulos de dimensionamiento','Uma ferramenta prática para dimensionar filtros verticais, horizontais, tubagens e componentes do tratamento, com valores iniciais fundamentados na tese de 2021.':'Una herramienta práctica para dimensionar filtros verticales y horizontales, tuberías y componentes de tratamiento, con valores iniciales basados en la tesis de 2021.','Dimensionamento da grelha manual de entrada.':'Dimensionamiento de la reja manual de entrada.','Dimensionamento com dados medidos de qualidade do efluente.':'Dimensionamiento con datos medidos de calidad del efluente.','Dimensionamento com cargas por habitante.':'Dimensionamiento con cargas por habitante.','Segunda etapa baseada nos dados não medidos.':'Segunda etapa basada en datos estimados.','Dimensionamento por cargas de projeto.':'Dimensionamiento con cargas de diseño.','Volume geométrico da caixa.':'Volumen geométrico de la cámara.','Volume geométrico da vala.':'Volumen geométrico de la zanja.','Estimativa de custos e gestão de orçamentos guardados.':'Estimación de costes y gestión de presupuestos guardados.','Dados da etapa anterior não guardados':'No se guardaron los datos de la etapa anterior.','Verifique as permissões de armazenamento do navegador.':'Compruebe los permisos de almacenamiento del navegador.'
+});
 Object.assign(traducoes.en,traducoesExtras.en);
 Object.assign(traducoes.fr,traducoesExtras.fr);
 Object.assign(traducoes.es,traducoesExtras.es);
@@ -194,6 +212,145 @@ function calc(){
  }else {rf.innerHTML=erro;atualizarResumo([['Estado','Dados incompletos'],['Ação','Verificar os campos']]);}
  if(x){const r=filtro2(x);r2.innerHTML=linhas([...Object.keys(r.M).map(k=>[`${k} à saída do 1.º andar`,`${n(r.M[k],1)} g/d (${n(r.M[k]/x.Q)} mg/L)`]),...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)])}else r2.innerHTML=erro;
 }
+function inicializarPaginaModulo(id){
+ const modulos={
+  degrilleur:{titulo:'Dégrilleur (grelha manual)',campos:campos.d},
+  fv1:{titulo:'Filtro vertical, 1.º andar (efluente medido)',campos:campos.f},
+  fv2:{titulo:'Filtro vertical 2.º andar (medido)',dependencia:'fv1'},
+  fh:{titulo:'Filtro horizontal (medido), após reator UASB',campos:campos.h},
+  'nm-fv1':{titulo:'Filtro vertical 1.º andar (não medido)',campos:[['P','População (EH)',''],['Q','Caudal médio diário (m³/d)',''],['DCO','CQO (g/EH/d)',''],['DBO','CBO₅ (g/EH/d)',50],['MES','SST (g/EH/d)',''],['NTK','NTK (g/EH/d)',''],['lame','Lâmina de água (m)',0.03]]},
+  'nm-fv2':{titulo:'Filtro vertical 2.º andar (não medido)',dependencia:'nm-fv1'},
+  'nm-fh':{titulo:'Filtro horizontal (não medido)',campos:campos.h},
+  tubos:{titulo:'Tubagens',campos:campos.t},
+  chegada:{titulo:'Caixa de chegada',caixa:true},
+  reparticao:{titulo:'Caixa de repartição',caixa:true},
+  noue:{titulo:'Vala de infiltração',caixa:true}
+ };
+ const modulo=modulos[id];
+ if(!modulo)throw new Error(`Página de módulo desconhecida: ${id}`);
+ const form=document.getElementById('module-form'),saida=document.getElementById('module-result'),imprimir=document.getElementById('module-print');
+ document.title=`${T(modulo.titulo)} · SystemEHeSA`;
+ const criarCampo=([nome,titulo,valor])=>{
+  const label=document.createElement('label'),input=document.createElement('input');
+  label.append(document.createTextNode(titulo));input.name=nome;input.type='number';input.step='any';
+  if(valor!=='')input.value=valor;
+  label.append(input);return label;
+ };
+ const criarSelect=(nome,titulo,opcoes)=>{
+  const label=document.createElement('label'),select=document.createElement('select');
+  label.append(document.createTextNode(titulo));select.name=nome;
+  opcoes.forEach(([texto,valor])=>select.add(new Option(texto,valor)));
+  label.append(select);return label;
+ };
+ if(modulo.campos)modulo.campos.forEach(campo=>form.append(criarCampo(campo)));
+ if(id==='fv1')form.append(criarSelect('ref','Cargas de referência',[['Mínimas (como no programa)','2'],['Recomendadas (tese)','1']]));
+ if(['fh','nm-fh'].includes(id))form.prepend(criarSelect('modo','Dimensões',[['Automáticas','1'],['Manuais','2']]));
+ if(id==='tubos')form.prepend(criarSelect('tipo','Tipo de tubagem',tipos.map(([titulo],i)=>[titulo,String(i)])));
+ if(modulo.caixa){
+  form.append(criarSelect('forma','Forma',[['Cilíndrica','c'],['Retangular','r']]));
+  [['D','Diâmetro (m), cilíndrica'],['L','Comprimento (m), retangular'],['W','Largura (m), retangular'],['h','Altura (m)']].forEach(([nome,titulo])=>form.append(criarCampo([nome,titulo,''])));
+ }
+ form.append(form.querySelector('button[type="submit"]'));
+ if(modulo.dependencia){
+  const ajuda=document.createElement('p'),link=document.createElement('a');
+  ajuda.append(document.createTextNode('Este cálculo usa os dados guardados da etapa anterior: '));
+  link.href=`${modulo.dependencia}.html`;link.textContent=modulos[modulo.dependencia].titulo;ajuda.append(link);
+  form.before(ajuda);
+ }
+ const navegar=[
+  ['degrilleur','Dégrilleur'],['fv1','Filtro vertical 1.º andar (medido)'],['fv2','Filtro vertical 2.º andar (medido)'],
+  ['fh','Filtro horizontal (medido)'],['nm-fv1','Filtro vertical 1.º andar (não medido)'],['nm-fv2','Filtro vertical 2.º andar (não medido)'],
+  ['nm-fh','Filtro horizontal (não medido)'],['tubos','Tubagens'],['chegada','Caixa de chegada'],['reparticao','Caixa de repartição'],['noue','Vala de infiltração']
+ ];
+ const nav=document.getElementById('module-nav');
+ nav.replaceChildren();
+ const inicio=document.createElement('a');inicio.href='../index.html';inicio.textContent='Início';nav.append(inicio);
+ const detalhes=document.createElement('details'),resumo=document.createElement('summary'),lista=document.createElement('ul');
+ resumo.textContent='Cálculo ▾';
+ navegar.forEach(([chave,titulo])=>{const li=document.createElement('li'),a=document.createElement('a');a.href=`${chave}.html`;a.textContent=titulo;if(chave===id)a.setAttribute('aria-current','page');li.append(a);lista.append(li)});
+ detalhes.append(resumo,lista);nav.append(detalhes);
+ const dadosChave=`systemehesa-calculo-${modulo.dependencia||id}`;
+ const guardarEtapa=valores=>{
+  try{localStorage.setItem(dadosChave,JSON.stringify(valores));return true}
+  catch(error){console.error('Não foi possível guardar os dados da etapa anterior.',error);return false}
+ };
+ const lerFormulario=()=>{
+  const valores={};
+  for(const campo of form.elements){
+   if(!campo.name)continue;
+   if(campo.name==='forma'){valores.forma=campo.value;continue}
+   if(modulo.caixa&&((valores.forma==='c'&&['L','W'].includes(campo.name))||(valores.forma==='r'&&campo.name==='D')))continue;
+   if(campo.name==='modo'||campo.name==='tipo'||campo.name==='ref'){valores[campo.name]=Number(campo.value);continue}
+   const valor=Number(campo.value);
+   if(!(valor>0&&Number.isFinite(valor))||(campo.name==='ang'&&valor>90))return null;
+   valores[campo.name]=valor;
+  }
+  if(modulo.caixa){
+   const medidas=valores.forma==='c'?['D','h']:['L','W','h'];
+   if(medidas.some(chave=>!(valores[chave]>0&&Number.isFinite(valores[chave]))))return null;
+  }
+  return valores;
+ };
+ const erro=linhas([['Verifique os dados','todos os valores devem ser positivos']]);
+ const calcular=()=>{
+  let x=modulo.dependencia?null:lerFormulario(),resultado;
+  let erroLeitura=false;
+  if(modulo.dependencia){
+   try{x=JSON.parse(localStorage.getItem(dadosChave)||'null')}
+   catch(error){console.error('Não foi possível ler os dados da etapa anterior.',error);erroLeitura=true;saida.innerHTML=linhas([['Verifique os dados','Não foi possível ler os dados da etapa anterior.']])}
+   if(!x&&!erroLeitura)saida.innerHTML=linhas([['Dados incompletos','Calcule primeiro a etapa anterior nesta aplicação.']]);
+  }
+  if(!modulo.dependencia&&!x){saida.innerHTML=erro}
+  else if(x){
+   let r,rows=[];
+   if(id==='degrilleur'){
+    r=degrilleur(x);rows=[['Superfície da grelha',n(r.S,4)+' m²'],['Razão O',n(r.O)],['Comprimento molhado',n(r.L)+' m'],['Largura',n(r.l)+' m'],['Perda de carga',n(r.dh,4)+' m'],['Altura máxima',n(r.H,3)+' m']];
+   }else if(id==='fv1'){
+    r=filtro(x);rows=[...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²'+(r.M[k]?` (carga ${n(r.M[k],0)} g/d)`:'')]),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento quadrado',n(r.c,1)+' m'],['Superfície de um compartimento',n(r.A)+' m²'],['Total (3 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Volume por descarga',n(r.V)+' m³'],['Caudal de alimentação',n(r.Qal,1)+' m³/h ('+n(r.q)+' m³/min)'],['Descargas por dia',n(r.N,1)],['Duração da alimentação',n(r.T,1)+' min'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...volumes(r.c,0.5,3)];
+    if(!guardarEtapa(x))rows.push(['Dados da etapa anterior não guardados','Verifique as permissões de armazenamento do navegador.']);
+   }else if(id==='fv2'){
+    r=filtro2(x);rows=[...Object.keys(r.M).map(k=>[`${k} à saída do 1.º andar`,`${n(r.M[k],1)} g/d (${n(r.M[k]/x.Q)} mg/L)`]),...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)];
+   }else if(id==='fh'||id==='nm-fh'){
+    r=horizontal(x);
+    if(r)rows=[['CBO₅ à saída do UASB',n(r.Ci)+' mg/L'],['Superfície total necessária',n(r.St,1)+' m²'],['Necessária por compartimento',n(r.Su,1)+' m²'],['Compartimento adotado',n(r.A)+' m²'+(r.A<r.Su?' (INSUFICIENTE)':'')],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Carga hidráulica',n(r.HLR,3)+' m³/m²/d'],['Tempo de retenção (camada saturada de 0,50 m)',n(r.Ts)+' dias'],['Carga orgânica',n(r.carga)+' g/m²/d'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...linhasFH(r)];
+   }else if(id==='nm-fv1'||id==='nm-fv2'){
+    if(id==='nm-fv1'&&!guardarEtapa(x))rows.push(['Dados da etapa anterior não guardados','Verifique as permissões de armazenamento do navegador.']);
+    const estimado={...x};
+    for(const chave of ['DCO','DBO','MES','NTK'])estimado[chave]=x[chave]*x.P/x.Q;
+    r=id==='nm-fv1'?filtro(estimado):filtro2(estimado);
+    if(id==='nm-fv1')rows=[...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',r.lim],['Lado do compartimento',n(r.c,1)+' m'],['Total (3 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Volume por descarga',n(r.V)+' m³'],['Descargas por dia',n(r.N,1)],...volumes(r.c,0.5,3)];
+    else rows=[...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',r.lim],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)];
+   }else if(id==='tubos'){
+    r=coletor(x);
+    if(r)rows=[['Número de tubos',r.nt],['Caudal por tubo',n(r.Q,5)+' m³/s'],['Diâmetro calculado',n(r.Dc,4)+' m'],['Diâmetro normalizado',n(r.D,3)+' m'],['Secção plena',n(r.S,4)+' m²'],['Velocidade a secção plena',n(r.V,3)+' m/s'],['Caudal a secção plena',n(r.QH,5)+' m³/s'],['Velocidade de escoamento',n(r.Vh,3)+' m/s'],['Altura de água',n(r.h,3)+' m']];
+   }else if(modulo.caixa){
+    const volume=(x.forma==='c'?Math.PI*x.D**2/4:x.L*x.W)*x.h;
+    if(volume>0&&Number.isFinite(volume))rows=[['Volume',n(volume)+' m³']];
+   }
+   resultado=rows.length?linhas(rows):linhas([['Verifique os dados','todos os valores devem ser positivos']]);
+   saida.innerHTML=resultado;
+  }
+  saida.hidden=false;imprimir.hidden=false;aplicarIdioma(document.querySelector('main'));
+ };
+ saida.hidden=true;
+ form.addEventListener('submit',evento=>{evento.preventDefault();calcular()});
+ form.addEventListener('input',()=>{saida.replaceChildren();saida.hidden=true;imprimir.hidden=true});
+ form.addEventListener('change',()=>{saida.replaceChildren();saida.hidden=true;imprimir.hidden=true});
+ imprimir.addEventListener('click',()=>window.print());
+ addEventListener('afterprint',()=>{form.querySelectorAll('input').forEach(campo=>{campo.value=''});form.querySelectorAll('select').forEach(campo=>{campo.selectedIndex=0});saida.replaceChildren();saida.hidden=true;imprimir.hidden=true});
+ aplicarIdioma(document.querySelector('main'));
+}
+if(document.body.dataset.modulePage)inicializarPaginaModulo(document.body.dataset.modulePage);
+else if(document.body.hasAttribute('data-home-page')){
+ aplicarIdioma();
+ const encaminhar=()=>{
+  const destino=location.hash.slice(1);
+  if(document.querySelector(`.quick-card[href="modulos/${destino}.html"]`))location.replace(`modulos/${destino}.html`);
+  else if(['atividades','devis'].includes(destino))location.replace(`legacy.html#${destino}`);
+ };
+ addEventListener('hashchange',encaminhar);encaminhar();
+}
+else{
 for(const id in campos)document.getElementById(id).innerHTML=campos[id].map(([k,t,v])=>`<label>${t}<input name="${k}" type="number" step="any" value="${v}"></label>`).join('')+(id=='f'?'<label>Cargas de referência<select name="ref"><option value="2">Mínimas (como no programa)</option><option value="1">Recomendadas (tese)</option></select></label>':'');
 function resultadoPorId(id){return [...document.querySelectorAll('[data-resultado]')].find(resultado=>resultado.dataset.resultado===id)}
 function atualizarBotaoImprimir(){
@@ -324,3 +481,4 @@ document.querySelectorAll('form[data-calculo]').forEach(form=>{
 });
 document.querySelectorAll('[data-calcular]').forEach(botao=>botao.addEventListener('click',()=>calcularModulo(botao.dataset.calcular)));
 addEventListener('hashchange',ir);ir();aplicarIdioma();
+}

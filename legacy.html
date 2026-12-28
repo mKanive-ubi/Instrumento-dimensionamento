@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SystemEHeSA Web · versão completa</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body><main>
+<header>
+<div class="eyebrow">Ferramenta técnica · Angola</div>
+<nav aria-label="Navegação principal">
+<a href="#inicio">Início</a>
+<details name="m"><summary>Cálculo ▾</summary><ul><li><a href="modulos/degrilleur.html">Dégrilleur</a></li><li><a href="modulos/fv1.html">Filtro vertical 1.º andar (medido)</a></li><li><a href="modulos/fv2.html">Filtro vertical 2.º andar (medido)</a></li><li><a href="modulos/fh.html">Filtro horizontal (medido)</a></li><li><a href="modulos/nm-fv1.html">Filtro vertical 1.º andar (não medido)</a></li><li><a href="modulos/nm-fv2.html">Filtro vertical 2.º andar (não medido)</a></li><li><a href="modulos/nm-fh.html">Filtro horizontal (não medido)</a></li><li><a href="modulos/tubos.html">Tubagens</a></li><li><a href="modulos/chegada.html">Caixa de chegada</a></li><li><a href="modulos/reparticao.html">Caixa de repartição</a></li><li><a href="modulos/noue.html">Vala de infiltração</a></li></ul></details>
+<details name="m"><summary>Orçamento ▾</summary><ul><li><a href="#atividades">Atividades</a></li><li><a href="#devis">Custo estimado</a></li></ul></details>
+</nav>
+</header>
+<section id="inicio" class="p hero">
+<div class="hero-grid">
+<div>
+<h1>Dimensionamento inteligente de filtros plantados</h1>
+<p>Uma ferramenta prática para dimensionar filtros verticais, horizontais, tubagens e anexos de tratamento, com valores iniciais fundamentados na tese de 2021.</p>
+<div class="hero-actions"><a class="primary" href="modulos/fv1.html">Iniciar cálculo</a><a href="#devis">Ver custo estimado</a></div>
+</div>
+<aside class="summary-card"><h3>Resumo rápido</h3><dl id="dashboard-resumo"><dt>Modo</dt><dd>Aguardar dados</dd></dl></aside>
+</div>
+</section>
+<section id="plantas" class="p plant-banner" aria-labelledby="plantas-titulo">
+<div class="plant-banner-heading"><div><h2 id="plantas-titulo">Macrófitas em destaque</h2><p>Espécies vegetais utilizadas em filtros plantados para tratamento de efluentes.</p></div></div>
+<div class="plant-gallery">
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/arundo-donax.jpg" alt="Arundo donax, caniço gigante fotografado em Angola" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Arundo donax</strong><span>Caniço-gigante · Bengo, Angola</span></figcaption></figure>
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/pennisetum-purpureum.jpg" alt="Pennisetum purpureum, capim-elefante fotografado no Uíge" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Pennisetum purpureum</strong><span>Capim-elefante · Uíge, Angola</span></figcaption></figure>
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/cyperus-papyrus.jpg" alt="Cyperus papyrus, papiro" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Cyperus papyrus</strong><span>Papiro · macrófita local</span></figcaption></figure>
+<figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/typha-massette.jpg" alt="Massettes, plantas macrófitas de Angola" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Massettes (Typha)</strong><span>Taboas · macrófita local</span></figcaption></figure>
+</div>
+<p class="photo-credit">Fotografias e espécies: tese de referência, figuras 24, 48 e 49; recortes da prancha de espécies locais.</p>
+</section>
+<section id="modulos" class="p">
+<h2>Módulos de dimensionamento</h2>
+<div class="quick-grid">
+<a class="quick-card" href="modulos/fv1.html"><strong>Filtro vertical · 1.º andar</strong><span>DCO, DBO₅, MES, NTK e carga hidráulica.</span></a>
+<a class="quick-card" href="modulos/fv2.html"><strong>Filtro vertical · 2.º andar</strong><span>Refinamento do tratamento em série.</span></a>
+<a class="quick-card" href="modulos/fh.html"><strong>Filtro horizontal</strong><span>P-K-C*, retenção e carga transversal.</span></a>
+<a class="quick-card" href="modulos/tubos.html"><strong>Tubagens</strong><span>Diâmetro, Manning, caudal e secção plena.</span></a>
+</div>
+<p class="status">Valores de projeto devem ser validados por profissional habilitado antes da construção.</p>
+</section>
+<section id="degrilleur" class="p">
+<h2>Dégrilleur (grelha manual)</h2>
+<form id="d" class="g" data-calculo="degrilleur"></form>
+<div class="resultado-calculo" data-resultado="degrilleur" hidden><table id="rd"></table></div>
+</section>
+<section id="fv1" class="p">
+<h2>Filtro vertical, 1.º andar (efluente medido)</h2>
+<form id="f" class="g" data-calculo="fv1"></form>
+<div class="resultado-calculo" data-resultado="fv1" hidden><table id="rf"></table></div>
+</section>
+<section id="fv2" class="p">
+<h2>Filtro vertical 2.º andar (medido)</h2>
+<p>Usa os dados do <a href="#fv1">1.º andar</a>.</p>
+<button class="calcular" type="button" data-calcular="fv2">Calcular</button>
+<div class="resultado-calculo" data-resultado="fv2" hidden><table id="r2"></table></div>
+</section>
+<section id="fh" class="p">
+<h2>Filtro horizontal (medido), após reator UASB</h2>
+<form id="h" class="g" data-calculo="fh"></form>
+<div class="resultado-calculo" data-resultado="fh" hidden><table id="rh"></table></div>
+</section>
+<section id="nm-fv1" class="p">
+<h2>Filtro vertical 1.º andar (não medido)</h2>
+<p>Introduza as cargas por habitante adotadas no projeto.</p>
+<form id="m" class="g" data-calculo="nm-fv1"></form>
+<div class="resultado-calculo" data-resultado="nm-fv1" hidden><table id="rm1"></table></div>
+</section>
+<section id="nm-fv2" class="p">
+<h2>Filtro vertical 2.º andar (não medido)</h2>
+<p>Usa os dados do <a href="#nm-fv1">1.º andar não medido</a>.</p>
+<button class="calcular" type="button" data-calcular="nm-fv2">Calcular</button>
+<div class="resultado-calculo" data-resultado="nm-fv2" hidden><table id="rm2"></table></div>
+</section>
+<section id="nm-fh" class="p">
+<h2>Filtro horizontal (não medido)</h2>
+<form id="mh" class="g" data-calculo="nm-fh"></form>
+<div class="resultado-calculo" data-resultado="nm-fh" hidden><table id="rmh"></table></div>
+</section>
+<section id="tubos" class="p">
+<h2>Tubagens</h2>
+<form id="t" class="g" data-calculo="tubos"></form>
+<div class="resultado-calculo" data-resultado="tubos" hidden><table id="rt"></table></div>
+</section>
+<section id="chegada" class="p">
+<h2>Caixa de chegada</h2>
+<form id="c-chegada" class="g cx" data-calculo="chegada"></form>
+<div class="resultado-calculo" data-resultado="chegada" hidden><table id="r-chegada"></table></div>
+</section>
+<section id="reparticao" class="p">
+<h2>Caixa de repartição</h2>
+<form id="c-reparticao" class="g cx" data-calculo="reparticao"></form>
+<div class="resultado-calculo" data-resultado="reparticao" hidden><table id="r-reparticao"></table></div>
+</section>
+<section id="noue" class="p">
+<h2>Vala de infiltração</h2>
+<form id="c-noue" class="g cx" data-calculo="noue"></form>
+<div class="resultado-calculo" data-resultado="noue" hidden><table id="r-noue"></table></div>
+</section>
+<section id="atividades" class="p"><h2>Atividades</h2><ul><li>Levantamento topográfico</li><li>Terraplenagem</li><li>Impermeabilização</li><li>Enchimento (materiais filtrantes)</li><li>Plantação de macrófitas</li><li>Tubagens e acessórios</li><li>Caixas em betão</li></ul><p>No <a href="#devis">custo estimado</a>, a lista detalhada traz a unidade e o preço de referência.</p></section><section id="devis" class="p"><h2>Custo estimado</h2><div class="g"><label>Cliente<input id="cliente" maxlength="80"></label><label>Projeto / local<input id="projeto" maxlength="80"></label><label>Emitido por<input id="emissor" maxlength="80"></label><label>IVA (%)<input id="iva" type="number" min="0" step="any" value="14"></label></div><h3>Adicionar linha</h3><p>Os preços sugeridos são os da tese (2021). Atualize-os antes de usar.</p><form id="o" class="g"><label>Atividade<select name="sel"></select></label><label>Outra atividade<input name="outra" maxlength="120"></label><label>Unidade<input name="u" required></label><label>Quantidade<input name="q" type="number" step="any" min="0" required></label><label>Preço unitário (AOA)<input name="pu" type="number" step="any" min="0" required></label></form><button id="add">Adicionar</button> <button id="del">Retirar a última linha</button><table id="ro"></table><p><label>Câmbio (AOA por 1 €)<input id="cambio" type="number" step="any" min="0"></label></p><p id="tot"></p><h3>Orçamentos guardados</h3><p>Ficam apenas neste navegador. Exporte uma cópia de segurança.</p><div class="g"><label>Nome do orçamento<input id="nome" maxlength="80"></label><label>Guardados<select id="lista"></select></label></div><button id="gravar">Guardar</button> <button id="abrir">Abrir</button> <button id="apagar">Eliminar</button> <button id="exportar">Exportar ficheiro</button><p><label>Importar ficheiro<input id="importar" type="file" accept=".json"></label></p><p id="msg" role="status"></p></section>
+<div id="fatura"></div>
+<button id="imp">Imprimir ou guardar em PDF</button>
+<footer>
+<p>Desenvolvimento técnico: <strong>Prof. Dr. Mampuya Kinda Fidele</strong></p>
+<p>Desenvolvimento da aplicação: <strong>Ass. Eng. Moyo Kanivengidio</strong></p>
+<p class="copyright">© 2026 SystemEHeSA · Todos os direitos reservados.</p>
+</footer>
+</main>
+<script src="assets/js/app.js" defer></script>
+</body></html>

@@ -5,9 +5,11 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 ## Conteúdo
 
 - `SystemeEHeSA_V14/`: solução Visual Studio, aplicações WinForms, módulos BLL/CAD e scripts SQL.
-- `index.html`: estrutura e conteúdo da aplicação web.
+- `index.html`: página inicial e catálogo dos módulos.
+- `modulos/`: página HTML independente para cada componente de cálculo.
+- `legacy.html`: aplicação completa anterior, mantida para consultar o orçamento e preservar a compatibilidade.
 - `assets/css/style.css`: estilos da aplicação web.
-- `assets/js/app.js`: cálculos, idioma, orçamento e interações da aplicação web.
+- `assets/js/app.js`: cálculos partilhados, idioma, orçamento e interações das páginas.
 - `assets/macrophytes/`: fotografias usadas na galeria de macrófitas.
 - `Thèse Fidele_janvier_2021_corrigée.docx`: documento de referência relacionado ao trabalho.
 
@@ -21,4 +23,4 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 
 ## Utilização da aplicação web
 
-Nos módulos de cálculo, preencha os campos e clique em **Calcular** para mostrar os resultados. O botão de impressão fica disponível após o cálculo; alterar os dados volta a ocultar o resultado até um novo cálculo.
+Abra um componente no catálogo da página inicial para trabalhar numa página própria. Preencha os campos e clique em **Calcular**; os resultados podem ser impressos e são ocultados quando os dados mudam. Os dados do primeiro andar ficam guardados neste navegador para permitir o cálculo do segundo andar noutra página. O orçamento legado está disponível no menu **Orçamento**.
