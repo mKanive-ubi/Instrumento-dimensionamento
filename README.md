@@ -10,6 +10,7 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 - `legacy.html`: aplicação completa anterior, mantida para consultar o orçamento e preservar a compatibilidade.
 - `assets/css/style.css`: estilos da aplicação web.
 - `assets/js/app.js`: cálculos partilhados, idioma, orçamento e interações das páginas.
+- `LogoIP.jpg` e `images.jpg`: logótipos do Instituto Politécnico e da Universidade Kimpa Vita usados no cabeçalho institucional.
 - `assets/macrophytes/`: fotografias usadas na galeria de macrófitas.
 - `Thèse Fidele_janvier_2021_corrigée.docx`: documento de referência relacionado ao trabalho.
 

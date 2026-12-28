@@ -90,6 +90,9 @@ Object.assign(traducoesExtras.fr,{
 Object.assign(traducoesExtras.es,{
 'Orçamento':'Presupuesto','Módulos de cálculo':'Módulos de dimensionamiento','Uma ferramenta prática para dimensionar filtros verticais, horizontais, tubagens e componentes do tratamento, com valores iniciais fundamentados na tese de 2021.':'Una herramienta práctica para dimensionar filtros verticales y horizontales, tuberías y componentes de tratamiento, con valores iniciales basados en la tesis de 2021.','Dimensionamento da grelha manual de entrada.':'Dimensionamiento de la reja manual de entrada.','Dimensionamento com dados medidos de qualidade do efluente.':'Dimensionamiento con datos medidos de calidad del efluente.','Dimensionamento com cargas por habitante.':'Dimensionamiento con cargas por habitante.','Segunda etapa baseada nos dados não medidos.':'Segunda etapa basada en datos estimados.','Dimensionamento por cargas de projeto.':'Dimensionamiento con cargas de diseño.','Volume geométrico da caixa.':'Volumen geométrico de la cámara.','Volume geométrico da vala.':'Volumen geométrico de la zanja.','Estimativa de custos e gestão de orçamentos guardados.':'Estimación de costes y gestión de presupuestos guardados.','Dados da etapa anterior não guardados':'No se guardaron los datos de la etapa anterior.','Verifique as permissões de armazenamento do navegador.':'Compruebe los permisos de almacenamiento del navegador.'
 });
+Object.assign(traducoesExtras.en,{'Dimensionamento de filtros plantados':'Constructed wetland sizing','Logótipo do Instituto Politécnico':'Polytechnic Institute logo','Logótipo da Universidade Kimpa Vita (UNIKIVI)':'Kimpa Vita University (UNIKIVI) logo'});
+Object.assign(traducoesExtras.fr,{'Dimensionamento de filtros plantados':'Dimensionnement des filtres plantés','Logótipo do Instituto Politécnico':'Logo de l’Institut polytechnique','Logótipo da Universidade Kimpa Vita (UNIKIVI)':'Logo de l’Université Kimpa Vita (UNIKIVI)'});
+Object.assign(traducoesExtras.es,{'Dimensionamento de filtros plantados':'Dimensionamiento de filtros plantados','Logótipo do Instituto Politécnico':'Logotipo del Instituto Politécnico','Logótipo da Universidade Kimpa Vita (UNIKIVI)':'Logotipo de la Universidad Kimpa Vita (UNIKIVI)'});
 Object.assign(traducoes.en,traducoesExtras.en);
 Object.assign(traducoes.fr,traducoesExtras.fr);
 Object.assign(traducoes.es,traducoesExtras.es);
@@ -120,6 +123,19 @@ function aplicarIdioma(raiz=document.body){
  raiz.querySelectorAll?.('[aria-label],[title]').forEach(el=>{
   for(const a of ['aria-label','title'])if(el.hasAttribute(a)&&dic[el.getAttribute(a)])el.setAttribute(a,dic[el.getAttribute(a)]);
  });
+}
+function adicionarMarcaInstitucional(){
+ const cabecalho=document.querySelector('main > header');
+ if(!cabecalho||cabecalho.querySelector('.brandbar'))return;
+ const prefixo=document.body.dataset.modulePage?'../':'';
+ const barra=document.createElement('div'),marcaCentral=document.createElement('div'),titulo=document.createElement('strong'),subtitulo=document.createElement('span');
+ const logoIP=document.createElement('img'),logoUNIKIVI=document.createElement('img');
+ barra.className='brandbar';marcaCentral.className='brand-center';
+ logoIP.className=logoUNIKIVI.className='brand-logo';
+ logoIP.src=`${prefixo}LogoIP.jpg`;logoIP.alt=T('Logótipo do Instituto Politécnico');
+ logoUNIKIVI.src=`${prefixo}images.jpg`;logoUNIKIVI.alt=T('Logótipo da Universidade Kimpa Vita (UNIKIVI)');
+ titulo.textContent='SystemEHeSA';subtitulo.textContent=T('Dimensionamento de filtros plantados');
+ marcaCentral.append(titulo,subtitulo);barra.append(logoIP,marcaCentral,logoUNIKIVI);cabecalho.prepend(barra);
 }
 const observadorIdioma=new MutationObserver(()=>aplicarIdioma());
 observadorIdioma.observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});
@@ -213,6 +229,7 @@ function calc(){
  if(x){const r=filtro2(x);r2.innerHTML=linhas([...Object.keys(r.M).map(k=>[`${k} à saída do 1.º andar`,`${n(r.M[k],1)} g/d (${n(r.M[k]/x.Q)} mg/L)`]),...Object.keys(r.S).map(k=>[`Superfície segundo ${k}`,n(r.S[k])+' m²']),['Fator limitante',`${r.lim}: ${n(r.Su,1)} m²`],['Lado do compartimento',n(r.c,1)+' m'],['Total (2 compartimentos)',n(r.At)+' m²'],['Superfície por EH',n(r.EH)+' m²/EH'],['Roseaux estimados',n(r.roseaux,0)+' plantas'],...Object.keys(r.out).map(k=>[`${k} no efluente tratado`,n(r.out[k]/x.Q,1)+' mg/L']),...volumes(r.c,0.3,2)])}else r2.innerHTML=erro;
 }
 function inicializarPaginaModulo(id){
+ adicionarMarcaInstitucional();
  const modulos={
   degrilleur:{titulo:'Dégrilleur (grelha manual)',campos:campos.d},
   fv1:{titulo:'Filtro vertical, 1.º andar (efluente medido)',campos:campos.f},
@@ -342,6 +359,7 @@ function inicializarPaginaModulo(id){
 }
 if(document.body.dataset.modulePage)inicializarPaginaModulo(document.body.dataset.modulePage);
 else if(document.body.hasAttribute('data-home-page')){
+ adicionarMarcaInstitucional();
  aplicarIdioma();
  const encaminhar=()=>{
   const destino=location.hash.slice(1);
@@ -351,6 +369,7 @@ else if(document.body.hasAttribute('data-home-page')){
  addEventListener('hashchange',encaminhar);encaminhar();
 }
 else{
+adicionarMarcaInstitucional();
 for(const id in campos)document.getElementById(id).innerHTML=campos[id].map(([k,t,v])=>`<label>${t}<input name="${k}" type="number" step="any" value="${v}"></label>`).join('')+(id=='f'?'<label>Cargas de referência<select name="ref"><option value="2">Mínimas (como no programa)</option><option value="1">Recomendadas (tese)</option></select></label>':'');
 function resultadoPorId(id){return [...document.querySelectorAll('[data-resultado]')].find(resultado=>resultado.dataset.resultado===id)}
 function atualizarBotaoImprimir(){
