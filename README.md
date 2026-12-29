@@ -13,7 +13,7 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 - `assets/css/style.css`: estilos da aplicação web.
 - `assets/js/app.js`: cálculos partilhados, idioma, orçamento e interações das páginas.
 - `assets/fonts/`: fontes Roboto, Roboto Mono e STIX Two Math alojadas localmente; cada licença OFL está junto dos respetivos ficheiros.
-- `assets/branding/`: imagem otimizada da paisagem para o banner inicial, emblema SystemEHeSA original e variante transparente para o cabeçalho.
+- `assets/branding/`: imagem otimizada da paisagem para o banner inicial, emblema SystemEHeSA original e variante transparente para o cabeçalho; `favicon.png` e `favicon.ico` são usados como ícone do site nas abas do navegador.
 - `LogoIP.jpg` e `images.jpg`: logótipos do Instituto Politécnico e da Universidade Kimpa Vita usados no cabeçalho institucional.
 - `assets/macrophytes/`: fotografias usadas na galeria de macrófitas.
 - `Thèse Fidele_janvier_2021_corrigée.docx`: documento de referência relacionado ao trabalho.
