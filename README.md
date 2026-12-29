@@ -6,6 +6,7 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 
 - `SystemeEHeSA_V14/`: solução Visual Studio, aplicações WinForms, módulos BLL/CAD e scripts SQL.
 - `index.html`: página inicial e catálogo dos módulos.
+- `fundamentacao.html`: explicação dos quatro benefícios da página inicial e referências ambientais, legais e de planeamento de Angola.
 - `modulos/`: página HTML independente para cada componente de cálculo.
 - `legacy.html`: aplicação completa anterior, mantida para consultar o orçamento e preservar a compatibilidade.
 - `assets/css/style.css`: estilos da aplicação web.
@@ -28,4 +29,4 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 
 Abra um componente no catálogo da página inicial para trabalhar numa página própria. Preencha os campos e clique em **Calcular**; os resultados podem ser impressos e são ocultados quando os dados mudam. Os dados do primeiro andar ficam guardados neste navegador para permitir o cálculo do segundo andar noutra página. O orçamento legado está disponível no menu **Orçamento**.
 
-O ecrã inicial segue a composição e paleta azul e verde da referência visual, com navegação responsiva para as ferramentas, resultados, relatórios e fundamentação. A fotografia de fundo mantém a proporção original e é servida numa cópia JPEG otimizada; o emblema fornecido é mantido em PNG. As fontes são servidas localmente para manter a apresentação consistente sem depender de serviços externos.
+O ecrã inicial segue a composição e paleta azul e verde da referência visual, com navegação responsiva para as ferramentas, resultados, relatórios e fundamentação. Os quatro benefícios ambientais e sociais abrem secções próprias em `fundamentacao.html`. A fotografia de fundo mantém a proporção original e é servida numa cópia JPEG otimizada; o emblema fornecido é mantido em PNG. As fontes são servidas localmente para manter a apresentação consistente sem depender de serviços externos.
