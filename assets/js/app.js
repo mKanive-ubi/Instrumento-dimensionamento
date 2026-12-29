@@ -102,6 +102,15 @@ Object.assign(traducoesExtras.fr,{
 Object.assign(traducoesExtras.es,{
 'UNIVERSIDADE KIMPA VITA':'UNIVERSIDAD KIMPA VITA','Ciência · Inovação · Desenvolvimento':'Ciencia · Innovación · Desarrollo','Ferramentas para a Engenharia Hidráulica e Saneamento das Águas':'Herramientas para ingeniería hidráulica y saneamiento del agua','Ferramenta de cálculo e dimensionamento de filtros plantados com macrófitas para o tratamento de águas residuais em meio rural':'Herramienta de cálculo y diseño de filtros plantados con macrófitas para el tratamiento de aguas residuales en zonas rurales','Solução sustentável para um ambiente mais saudável':'Una solución sostenible para un entorno más saludable','Iniciar Cálculo':'Iniciar cálculo','Tecnologia Verde':'Tecnología verde','Gestão Sustentável da Água':'Gestión sostenible del agua','Desenvolvimento Rural':'Desarrollo rural','Um Futuro Melhor':'Un futuro mejor','Áreas de impacto':'Áreas de impacto','Os valores de projeto devem ser validados por profissional habilitado antes da construção.':'Los valores de diseño deben ser validados por un profesional cualificado antes de la construcción.'
 });
+Object.assign(traducoesExtras.en,{
+'Ciência • Inovação • Desenvolvimento':'Science • Innovation • Development','Navegação principal':'Main navigation','Início':'Home','Sobre o SystemEHeSA':'About SystemEHeSA','Ferramentas':'Tools','Fundamentação':'Background','Resultados':'Results','Relatórios':'Reports','Contactos':'Contact','Abrir menu':'Open menu','Fechar menu':'Close menu','Menu':'Menu','Ferramentas para apoiar o dimensionamento de filtros plantados com macrófitas e componentes associados ao tratamento de águas residuais em meio rural.':'Tools to support the sizing of macrophyte-planted filters and related components for rural wastewater treatment.','Resultados de cálculo':'Calculation results','Preencha os dados do módulo e selecione':'Enter the module data and select','para consultar os resultados. Os valores podem ser impressos ou guardados em PDF.':'to view the results. Values can be printed or saved as PDF.','Explorar ferramentas':'Explore tools','Relatórios e orçamento':'Reports and estimate','Imprima os resultados de dimensionamento a partir de cada módulo ou prepare uma estimativa de custos na área de orçamento.':'Print sizing results from each module, or prepare a cost estimate in the estimate area.','Abrir orçamento':'Open estimate','Fundamentação e macrófitas':'Background and macrophytes','Espécies vegetais de referência utilizadas em filtros plantados para tratamento de efluentes.':'Reference plant species used in planted filters for wastewater treatment.','Emblema ecológico de água e energia do SystemEHeSA':'SystemEHeSA water and energy ecological emblem'
+});
+Object.assign(traducoesExtras.fr,{
+'Ciência • Inovação • Desenvolvimento':'Science • Innovation • Développement','Navegação principal':'Navigation principale','Início':'Accueil','Sobre o SystemEHeSA':'À propos de SystemEHeSA','Ferramentas':'Outils','Fundamentação':'Fondements','Resultados':'Résultats','Relatórios':'Rapports','Contactos':'Contacts','Abrir menu':'Ouvrir le menu','Fechar menu':'Fermer le menu','Menu':'Menu','Ferramentas para apoiar o dimensionamento de filtros plantados com macrófitas e componentes associados ao tratamento de águas residuais em meio rural.':'Outils pour aider au dimensionnement des filtres plantés à macrophytes et des ouvrages associés au traitement des eaux usées en milieu rural.','Resultados de cálculo':'Résultats de calcul','Preencha os dados do módulo e selecione':'Saisissez les données du module et sélectionnez','para consultar os resultados. Os valores podem ser impressos ou guardados em PDF.':'pour consulter les résultats. Les valeurs peuvent être imprimées ou enregistrées en PDF.','Explorar ferramentas':'Découvrir les outils','Relatórios e orçamento':'Rapports et devis','Imprima os resultados de dimensionamento a partir de cada módulo ou prepare uma estimativa de custos na área de orçamento.':'Imprimez les résultats de dimensionnement de chaque module ou préparez une estimation des coûts dans la section des devis.','Abrir orçamento':'Ouvrir les devis','Fundamentação e macrófitas':'Fondements et macrophytes','Espécies vegetais de referência utilizadas em filtros plantados para tratamento de efluentes.':'Espèces végétales de référence utilisées dans les filtres plantés pour le traitement des effluents.','Emblema ecológico de água e energia do SystemEHeSA':'Emblème écologique d’eau et d’énergie de SystemEHeSA'
+});
+Object.assign(traducoesExtras.es,{
+'Ciência • Inovação • Desenvolvimento':'Ciencia • Innovación • Desarrollo','Navegação principal':'Navegación principal','Início':'Inicio','Sobre o SystemEHeSA':'Sobre SystemEHeSA','Ferramentas':'Herramientas','Fundamentação':'Fundamentos','Resultados':'Resultados','Relatórios':'Informes','Contactos':'Contacto','Abrir menu':'Abrir menú','Fechar menu':'Cerrar menú','Menu':'Menú','Ferramentas para apoiar o dimensionamento de filtros plantados com macrófitas e componentes associados ao tratamento de águas residuais em meio rural.':'Herramientas para apoyar el diseño de filtros plantados con macrófitas y componentes relacionados para el tratamiento de aguas residuales rurales.','Resultados de cálculo':'Resultados de cálculo','Preencha os dados do módulo e selecione':'Introduzca los datos del módulo y seleccione','para consultar os resultados. Os valores podem ser impressos ou guardados em PDF.':'para consultar los resultados. Los valores se pueden imprimir o guardar en PDF.','Explorar ferramentas':'Explorar herramientas','Relatórios e orçamento':'Informes y presupuesto','Imprima os resultados de dimensionamento a partir de cada módulo ou prepare uma estimativa de custos na área de orçamento.':'Imprima los resultados de dimensionamiento de cada módulo o prepare una estimación de costes en la sección de presupuesto.','Abrir orçamento':'Abrir presupuesto','Fundamentação e macrófitas':'Fundamentos y macrófitas','Espécies vegetais de referência utilizadas em filtros plantados para tratamento de efluentes.':'Especies vegetales de referencia utilizadas en filtros plantados para tratar efluentes.','Emblema ecológico de água e energia do SystemEHeSA':'Emblema ecológico de agua y energía de SystemEHeSA'
+});
 Object.assign(traducoes.en,traducoesExtras.en);
 Object.assign(traducoes.fr,traducoesExtras.fr);
 Object.assign(traducoes.es,traducoesExtras.es);
@@ -129,9 +138,43 @@ function aplicarIdioma(raiz=document.body){
   const original=no.nodeValue.trim(),traduzido=dic[original];
   if(traduzido&&traduzido!==original)no.nodeValue=no.nodeValue.replace(original,traduzido);
  }
- raiz.querySelectorAll?.('[aria-label],[title]').forEach(el=>{
-  for(const a of ['aria-label','title'])if(el.hasAttribute(a)&&dic[el.getAttribute(a)])el.setAttribute(a,dic[el.getAttribute(a)]);
+ raiz.querySelectorAll?.('[aria-label],[title],[alt]').forEach(el=>{
+  for(const a of ['aria-label','title','alt'])if(el.hasAttribute(a)&&dic[el.getAttribute(a)])el.setAttribute(a,dic[el.getAttribute(a)]);
  });
+}
+function inicializarNavegacaoHome(){
+ const botao=document.getElementById('home-nav-toggle'),menu=document.getElementById('home-navigation');
+ if(!botao||!menu)return;
+ const consultaMovel=matchMedia('(max-width: 1180px)');
+ const atualizarEstado=()=>{
+  const movel=consultaMovel.matches,aberto=botao.getAttribute('aria-expanded')==='true';
+  if(!movel)botao.setAttribute('aria-expanded','false');
+  menu.hidden=movel&&!aberto;
+  botao.setAttribute('aria-label',T(movel&&aberto?'Fechar menu':'Abrir menu'));
+ };
+ const atualizarAtivo=()=>{
+  const hash=location.hash||'#inicio';
+  menu.querySelectorAll('a[href^="#"]').forEach(link=>{
+   if(link.getAttribute('href')===hash)link.setAttribute('aria-current','page');
+   else link.removeAttribute('aria-current');
+  });
+ };
+ botao.addEventListener('click',()=>{
+  if(!consultaMovel.matches)return;
+  botao.setAttribute('aria-expanded',botao.getAttribute('aria-expanded')!=='true');
+  atualizarEstado();
+ });
+ menu.addEventListener('click',evento=>{
+  if(consultaMovel.matches&&evento.target instanceof Element&&evento.target.closest('a')){
+   botao.setAttribute('aria-expanded','false');
+   atualizarEstado();
+  }
+ });
+ if(consultaMovel.addEventListener)consultaMovel.addEventListener('change',atualizarEstado);
+ else consultaMovel.addListener(atualizarEstado);
+ addEventListener('hashchange',atualizarAtivo);
+ atualizarEstado();
+ atualizarAtivo();
 }
 function adicionarMarcaInstitucional(){
  const cabecalho=document.querySelector('main > header');
@@ -370,8 +413,8 @@ function inicializarPaginaModulo(id){
 }
 if(document.body.dataset.modulePage)inicializarPaginaModulo(document.body.dataset.modulePage);
 else if(document.body.hasAttribute('data-home-page')){
- adicionarMarcaInstitucional();
  aplicarIdioma();
+ inicializarNavegacaoHome();
  const encaminhar=()=>{
   const destino=location.hash.slice(1);
   if(document.querySelector(`.quick-card[href="modulos/${destino}.html"]`))location.replace(`modulos/${destino}.html`);
