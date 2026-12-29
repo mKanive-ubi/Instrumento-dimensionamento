@@ -205,7 +205,7 @@ function aplicarIdioma(raiz=document.body){
 function inicializarNavegacaoHome(){
  const botao=document.getElementById('home-nav-toggle'),menu=document.getElementById('home-navigation');
  if(!botao||!menu)return;
- const consultaMovel=matchMedia('(max-width: 1180px)');
+ const consultaMovel=matchMedia('(max-width: 760px)');
  const atualizarEstado=()=>{
   const movel=consultaMovel.matches,aberto=botao.getAttribute('aria-expanded')==='true';
   if(!movel)botao.setAttribute('aria-expanded','false');
@@ -214,9 +214,10 @@ function inicializarNavegacaoHome(){
  };
  const atualizarAtivo=()=>{
   const hash=location.hash||'#inicio';
+  const cabecalhoFerramentas=document.querySelector('.home-header[data-tool-header]');
   menu.querySelectorAll('a[href]').forEach(link=>{
    const destino=new URL(link.href,location.href);
-   if(destino.pathname===location.pathname&&(!destino.hash||destino.hash===hash))link.setAttribute('aria-current','page');
+   if((cabecalhoFerramentas&&link.dataset.menuKey==='Ferramentas')||(destino.pathname===location.pathname&&(!destino.hash||destino.hash===hash)))link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
   });
  };
@@ -239,18 +240,43 @@ function inicializarNavegacaoHome(){
 }
 function adicionarMarcaInstitucional(){
  const cabecalho=document.querySelector('main > header');
- if(!cabecalho||cabecalho.querySelector('.brandbar'))return;
+ if(!cabecalho||cabecalho.classList.contains('home-header'))return;
  const prefixo=document.body.dataset.modulePage?'../':'';
- const barra=document.createElement('div'),marcaCentral=document.createElement('div'),universidade=document.createElement('strong'),lema=document.createElement('span'),produto=document.createElement('strong'),descricao=document.createElement('span');
- const logoIP=document.createElement('img'),logoUNIKIVI=document.createElement('img');
- barra.className='brandbar';marcaCentral.className='brand-center';
- logoIP.className=logoUNIKIVI.className='brand-logo';
- logoIP.src=`${prefixo}LogoIP.jpg`;logoIP.alt=T('Logótipo do Instituto Politécnico');
- logoUNIKIVI.src=`${prefixo}images.jpg`;logoUNIKIVI.alt=T('Logótipo da Universidade Kimpa Vita (UNIKIVI)');
- universidade.textContent=T('UNIVERSIDADE KIMPA VITA');lema.textContent=T('Ciência · Inovação · Desenvolvimento');
- produto.textContent='SystemEHeSA';descricao.textContent=T('Ferramentas para a Engenharia Hidráulica e Saneamento das Águas');
- produto.className='brand-product';descricao.className='brand-description';
- marcaCentral.append(universidade,lema,produto,descricao);barra.append(logoIP,marcaCentral,logoUNIKIVI);cabecalho.prepend(barra);
+ const navegacaoAnterior=cabecalho.querySelector('nav');
+ const universidade=document.createElement('div'),marca=document.createElement('div'),nomeUniversidade=document.createElement('strong'),lema=document.createElement('span'),logoUniversidade=document.createElement('img');
+ const botao=document.createElement('button'),iconeBotao=document.createElementNS('http://www.w3.org/2000/svg','svg'),rotuloBotao=document.createElement('span');
+ const navegacao=document.createElement('nav'),produto=document.createElement('div'),textoProduto=document.createElement('div'),nomeProduto=document.createElement('strong'),descricao=document.createElement('span'),emblema=document.createElement('img');
+ cabecalho.className='home-header';
+ cabecalho.dataset.toolHeader='';
+ universidade.className='home-university';marca.className='home-brand-copy';
+ logoUniversidade.src=`${prefixo}images.jpg`;logoUniversidade.alt=T('Logótipo da Universidade Kimpa Vita (UNIKIVI)');
+ nomeUniversidade.textContent=T('UNIVERSIDADE KIMPA VITA');lema.textContent=T('Ciência • Inovação • Desenvolvimento');
+ marca.append(nomeUniversidade,lema);universidade.append(logoUniversidade,marca);
+ botao.className='home-nav-toggle';botao.id='home-nav-toggle';botao.type='button';botao.setAttribute('aria-expanded','false');botao.setAttribute('aria-controls','home-navigation');botao.setAttribute('aria-label',T('Abrir menu'));
+ iconeBotao.setAttribute('viewBox','0 0 24 24');iconeBotao.setAttribute('aria-hidden','true');
+ const linhasMenu=document.createElementNS('http://www.w3.org/2000/svg','path');linhasMenu.setAttribute('d','M4 6h16M4 12h16M4 18h16');iconeBotao.append(linhasMenu);
+ rotuloBotao.className='home-nav-label';rotuloBotao.textContent=T('Menu');botao.append(iconeBotao,rotuloBotao);
+ navegacao.className='home-navigation';navegacao.id='home-navigation';navegacao.setAttribute('aria-label',T('Navegação principal'));
+ const svgNS='http://www.w3.org/2000/svg';
+ const itens=[
+  ['Início','index.html#inicio',['m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7']],
+  ['Sobre o SystemEHeSA','index.html#sobre',['M12 11v5m0-8h.01','M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z']],
+  ['Ferramentas','index.html#modulos',['M8 6h8v3H8zM8 13h2m4 0h2M8 17h2m4 0h2','M4 2.5h16v19H4z']],
+  ['Fundamentação','fundamentacao.html',['M20.5 3.5C10 3.5 4 7.5 4 14a6 6 0 0 0 6 6c6.5 0 10.5-6 10.5-16.5ZM3 22c3-6 7-9 13-12']],
+  ['Resultados','index.html#resultados',['M4 20V10m5 10V4m5 16v-7m5 7V7']],
+  ['Relatórios','index.html#relatorios',['M6 3h8l4 4v14H6zM14 3v5h5M9 13h6m-6 4h6']],
+  ['Contactos','index.html#contactos',['M4 7l8 6 8-6M3 5h18v14H3z']]
+ ];
+ for(const [rotulo,destino,percursos] of itens){
+  const link=document.createElement('a'),rotuloLink=document.createElement('span'),icone=document.createElementNS(svgNS,'svg');
+  link.href=prefixo+destino;link.dataset.menuKey=rotulo;rotuloLink.textContent=T(rotulo);icone.setAttribute('viewBox','0 0 24 24');icone.setAttribute('aria-hidden','true');
+  for(const d of percursos){const caminho=document.createElementNS(svgNS,'path');caminho.setAttribute('d',d);icone.append(caminho)}
+  link.append(icone,rotuloLink);navegacao.append(link);
+ }
+ produto.className='home-product';textoProduto.className='home-product-copy';nomeProduto.textContent='SystemEHeSA';descricao.textContent=T('Ferramentas para a Engenharia Hidráulica e Saneamento das Águas');
+ textoProduto.append(nomeProduto,descricao);emblema.src=`${prefixo}assets/branding/systemehesa-emblem-transparent.png`;emblema.alt=T('Emblema ecológico de água e energia do SystemEHeSA');emblema.width=78;emblema.height=74;produto.append(textoProduto,emblema);
+ cabecalho.replaceChildren(universidade,botao,navegacao,produto);
+ if(navegacaoAnterior)cabecalho.after(navegacaoAnterior);
 }
 const observadorIdioma=new MutationObserver(()=>aplicarIdioma());
 observadorIdioma.observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});
@@ -345,6 +371,7 @@ function calc(){
 }
 function inicializarPaginaModulo(id){
  adicionarMarcaInstitucional();
+ inicializarNavegacaoHome();
  const modulos={
   degrilleur:{titulo:'Dégrilleur (grelha manual)',campos:campos.d},
   fv1:{titulo:'Filtro vertical, 1.º andar (efluente medido)',campos:campos.f},
@@ -485,6 +512,7 @@ else if(document.body.hasAttribute('data-home-page')){
 }
 else{
 adicionarMarcaInstitucional();
+inicializarNavegacaoHome();
 for(const id in campos)document.getElementById(id).innerHTML=campos[id].map(([k,t,v])=>`<label>${t}<input name="${k}" type="number" step="any" value="${v}"></label>`).join('')+(id=='f'?'<label>Cargas de referência<select name="ref"><option value="2">Mínimas (como no programa)</option><option value="1">Recomendadas (tese)</option></select></label>':'');
 function resultadoPorId(id){return [...document.querySelectorAll('[data-resultado]')].find(resultado=>resultado.dataset.resultado===id)}
 function atualizarBotaoImprimir(){
