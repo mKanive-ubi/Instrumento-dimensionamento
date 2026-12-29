@@ -6,9 +6,27 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-home-page><main>
-<header>
-<div class="eyebrow">Ferramenta técnica · Angola</div>
-<nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#modulos">Módulos de dimensionamento</a><a href="legacy.html#devis">Orçamento</a></nav>
+<header class="home-header">
+<div class="home-university">
+<img src="images.jpg" alt="Logótipo da Universidade Kimpa Vita (UNIKIVI)" width="72" height="72">
+<div class="home-brand-copy"><strong>UNIVERSIDADE KIMPA VITA</strong><span>Ciência • Inovação • Desenvolvimento</span></div>
+</div>
+<button class="home-nav-toggle" id="home-nav-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="home-nav-label">Menu</span>
+</button>
+<nav class="home-navigation" id="home-navigation" aria-label="Navegação principal">
+<a href="#inicio" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"></path></svg><span>Início</span></a>
+<a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path></svg><span>Sobre o SystemEHeSA</span></a>
+<a href="#modulos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"></rect><path d="M8 6h8v3H8zM8 13h2m4 0h2M8 17h2m4 0h2"></path></svg><span>Ferramentas</span></a>
+<a href="#fundamentacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C10 3.5 4 7.5 4 14a6 6 0 0 0 6 6c6.5 0 10.5-6 10.5-16.5Z"></path><path d="M3 22c3-6 7-9 13-12"></path></svg><span>Fundamentação</span></a>
+<a href="#resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7"></path></svg><span>Resultados</span></a>
+<a href="#relatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6m-6 4h6"></path></svg><span>Relatórios</span></a>
+<a href="#contactos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg><span>Contactos</span></a>
+</nav>
+<div class="home-product">
+<div class="home-product-copy"><strong>SystemEHeSA</strong><span>Ferramentas para a Engenharia Hidráulica e Saneamento das Águas</span></div>
+<img src="assets/branding/systemehesa-emblem.png" alt="Emblema ecológico de água e energia do SystemEHeSA" width="78" height="74">
+</div>
 </header>
 <section id="inicio" class="home-hero" aria-labelledby="home-title">
 <div class="home-hero-content">
@@ -22,7 +40,7 @@
 <svg class="start-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
 </a>
 </div>
-<div class="home-features" aria-label="Áreas de impacto">
+<div class="home-features" role="group" aria-label="Áreas de impacto">
 <div class="home-feature">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C10 3.5 4 7.5 4 14a6 6 0 0 0 6 6c6.5 0 10.5-6 10.5-16.5Z"></path><path d="M3 22c3-6 7-9 13-12"></path></svg>
 <span>Tecnologia Verde</span>
@@ -40,6 +58,10 @@
 <span>Um Futuro Melhor</span>
 </div>
 </div>
+</section>
+<section id="sobre" class="home-info-panel">
+<h2>Sobre o SystemEHeSA</h2>
+<p>Ferramentas para apoiar o dimensionamento de filtros plantados com macrófitas e componentes associados ao tratamento de águas residuais em meio rural.</p>
 </section>
 <section id="modulos">
 <h2>Módulos de dimensionamento</h2>
@@ -59,8 +81,18 @@
 </div>
 <p class="status">Os valores de projeto devem ser validados por profissional habilitado antes da construção.</p>
 </section>
-<section class="plant-banner" aria-labelledby="plantas-titulo">
-<div class="plant-banner-heading"><div><h2 id="plantas-titulo">Macrófitas em destaque</h2><p>Espécies vegetais utilizadas em filtros plantados para tratamento de efluentes.</p></div></div>
+<section id="resultados" class="home-info-panel">
+<h2>Resultados de cálculo</h2>
+<p>Preencha os dados do módulo e selecione <strong>Calcular</strong> para consultar os resultados. Os valores podem ser impressos ou guardados em PDF.</p>
+<a class="home-action-link" href="#modulos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"></rect><path d="M8 6h8v3H8zM8 13h2m4 0h2M8 17h2m4 0h2"></path></svg><span>Explorar ferramentas</span></a>
+</section>
+<section id="relatorios" class="home-info-panel">
+<h2>Relatórios e orçamento</h2>
+<p>Imprima os resultados de dimensionamento a partir de cada módulo ou prepare uma estimativa de custos na área de orçamento.</p>
+<a class="home-action-link" href="legacy.html#devis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6m-6 4h6"></path></svg><span>Abrir orçamento</span></a>
+</section>
+<section id="fundamentacao" class="plant-banner" aria-labelledby="plantas-titulo">
+<div class="plant-banner-heading"><div><h2 id="plantas-titulo">Fundamentação e macrófitas</h2><p>Espécies vegetais de referência utilizadas em filtros plantados para tratamento de efluentes.</p></div></div>
 <div class="plant-gallery">
 <figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/arundo-donax.jpg" alt="Arundo donax, caniço gigante fotografado em Angola" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Arundo donax</strong><span>Caniço-gigante · Bengo, Angola</span></figcaption></figure>
 <figure class="plant-card"><div class="plant-photo"><img src="assets/macrophytes/pennisetum-purpureum.jpg" alt="Pennisetum purpureum, capim-elefante fotografado no Uíge" loading="lazy"><span class="photo-hint">FOTOGRAFIA DA ESPÉCIE</span></div><figcaption><strong>Pennisetum purpureum</strong><span>Capim-elefante · Uíge, Angola</span></figcaption></figure>
@@ -69,7 +101,7 @@
 </div>
 <p class="photo-credit">Fotografias e espécies: tese de referência, figuras 24, 48 e 49; recortes da prancha de espécies locais.</p>
 </section>
-<footer>
+<footer id="contactos">
 <p>Desenvolvimento técnico: <strong>Prof. Dr. Mampuya Kinda Fidele (Universidade Kimpa Vita - Uíge)</strong></p>
 <p>Desenvolvimento da aplicação: <strong>AE. Eng. Moyo Kanivengidio (Universidade Kimpa Vita - Uíge)</strong></p>
 <p class="copyright">© 2026 EHeSA - System · Todos os direitos reservados.</p>
