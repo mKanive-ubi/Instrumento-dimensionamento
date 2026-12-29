@@ -93,6 +93,15 @@ Object.assign(traducoesExtras.es,{
 Object.assign(traducoesExtras.en,{'Dimensionamento de filtros plantados':'Constructed wetland sizing','Logótipo do Instituto Politécnico':'Polytechnic Institute logo','Logótipo da Universidade Kimpa Vita (UNIKIVI)':'Kimpa Vita University (UNIKIVI) logo'});
 Object.assign(traducoesExtras.fr,{'Dimensionamento de filtros plantados':'Dimensionnement des filtres plantés','Logótipo do Instituto Politécnico':'Logo de l’Institut polytechnique','Logótipo da Universidade Kimpa Vita (UNIKIVI)':'Logo de l’Université Kimpa Vita (UNIKIVI)'});
 Object.assign(traducoesExtras.es,{'Dimensionamento de filtros plantados':'Dimensionamiento de filtros plantados','Logótipo do Instituto Politécnico':'Logotipo del Instituto Politécnico','Logótipo da Universidade Kimpa Vita (UNIKIVI)':'Logotipo de la Universidad Kimpa Vita (UNIKIVI)'});
+Object.assign(traducoesExtras.en,{
+'UNIVERSIDADE KIMPA VITA':'KIMPA VITA UNIVERSITY','Ciência · Inovação · Desenvolvimento':'Science · Innovation · Development','Ferramentas para a Engenharia Hidráulica e Saneamento das Águas':'Tools for Hydraulic Engineering and Water Sanitation','Ferramenta de cálculo e dimensionamento de filtros plantados com macrófitas para o tratamento de águas residuais em meio rural':'Calculation and design tool for macrophyte-planted filters for rural wastewater treatment','Solução sustentável para um ambiente mais saudável':'A sustainable solution for a healthier environment','Iniciar Cálculo':'Start Sizing','Tecnologia Verde':'Green Technology','Gestão Sustentável da Água':'Sustainable Water Management','Desenvolvimento Rural':'Rural Development','Um Futuro Melhor':'A Better Future','Áreas de impacto':'Areas of impact','Os valores de projeto devem ser validados por profissional habilitado antes da construção.':'Design values must be validated by a qualified professional before construction.'
+});
+Object.assign(traducoesExtras.fr,{
+'UNIVERSIDADE KIMPA VITA':'UNIVERSITÉ KIMPA VITA','Ciência · Inovação · Desenvolvimento':'Science · Innovation · Développement','Ferramentas para a Engenharia Hidráulica e Saneamento das Águas':'Outils pour le génie hydraulique et l’assainissement de l’eau','Ferramenta de cálculo e dimensionamento de filtros plantados com macrófitas para o tratamento de águas residuais em meio rural':'Outil de calcul et de dimensionnement des filtres plantés à macrophytes pour le traitement des eaux usées en milieu rural','Solução sustentável para um ambiente mais saudável':'Une solution durable pour un environnement plus sain','Iniciar Cálculo':'Commencer le calcul','Tecnologia Verde':'Technologie verte','Gestão Sustentável da Água':'Gestion durable de l’eau','Desenvolvimento Rural':'Développement rural','Um Futuro Melhor':'Un avenir meilleur','Áreas de impacto':'Domaines d’impact','Os valores de projeto devem ser validados por profissional habilitado antes da construção.':'Les valeurs de conception doivent être vérifiées par un professionnel qualifié avant la construction.'
+});
+Object.assign(traducoesExtras.es,{
+'UNIVERSIDADE KIMPA VITA':'UNIVERSIDAD KIMPA VITA','Ciência · Inovação · Desenvolvimento':'Ciencia · Innovación · Desarrollo','Ferramentas para a Engenharia Hidráulica e Saneamento das Águas':'Herramientas para ingeniería hidráulica y saneamiento del agua','Ferramenta de cálculo e dimensionamento de filtros plantados com macrófitas para o tratamento de águas residuais em meio rural':'Herramienta de cálculo y diseño de filtros plantados con macrófitas para el tratamiento de aguas residuales en zonas rurales','Solução sustentável para um ambiente mais saudável':'Una solución sostenible para un entorno más saludable','Iniciar Cálculo':'Iniciar cálculo','Tecnologia Verde':'Tecnología verde','Gestão Sustentável da Água':'Gestión sostenible del agua','Desenvolvimento Rural':'Desarrollo rural','Um Futuro Melhor':'Un futuro mejor','Áreas de impacto':'Áreas de impacto','Os valores de projeto devem ser validados por profissional habilitado antes da construção.':'Los valores de diseño deben ser validados por un profesional cualificado antes de la construcción.'
+});
 Object.assign(traducoes.en,traducoesExtras.en);
 Object.assign(traducoes.fr,traducoesExtras.fr);
 Object.assign(traducoes.es,traducoesExtras.es);
@@ -128,14 +137,16 @@ function adicionarMarcaInstitucional(){
  const cabecalho=document.querySelector('main > header');
  if(!cabecalho||cabecalho.querySelector('.brandbar'))return;
  const prefixo=document.body.dataset.modulePage?'../':'';
- const barra=document.createElement('div'),marcaCentral=document.createElement('div'),titulo=document.createElement('strong'),subtitulo=document.createElement('span');
+ const barra=document.createElement('div'),marcaCentral=document.createElement('div'),universidade=document.createElement('strong'),lema=document.createElement('span'),produto=document.createElement('strong'),descricao=document.createElement('span');
  const logoIP=document.createElement('img'),logoUNIKIVI=document.createElement('img');
  barra.className='brandbar';marcaCentral.className='brand-center';
  logoIP.className=logoUNIKIVI.className='brand-logo';
  logoIP.src=`${prefixo}LogoIP.jpg`;logoIP.alt=T('Logótipo do Instituto Politécnico');
  logoUNIKIVI.src=`${prefixo}images.jpg`;logoUNIKIVI.alt=T('Logótipo da Universidade Kimpa Vita (UNIKIVI)');
- titulo.textContent='SystemEHeSA';subtitulo.textContent=T('Dimensionamento de filtros plantados');
- marcaCentral.append(titulo,subtitulo);barra.append(logoIP,marcaCentral,logoUNIKIVI);cabecalho.prepend(barra);
+ universidade.textContent=T('UNIVERSIDADE KIMPA VITA');lema.textContent=T('Ciência · Inovação · Desenvolvimento');
+ produto.textContent='SystemEHeSA';descricao.textContent=T('Ferramentas para a Engenharia Hidráulica e Saneamento das Águas');
+ produto.className='brand-product';descricao.className='brand-description';
+ marcaCentral.append(universidade,lema,produto,descricao);barra.append(logoIP,marcaCentral,logoUNIKIVI);cabecalho.prepend(barra);
 }
 const observadorIdioma=new MutationObserver(()=>aplicarIdioma());
 observadorIdioma.observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});

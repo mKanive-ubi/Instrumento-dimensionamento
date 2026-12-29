@@ -10,6 +10,7 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 - `legacy.html`: aplicação completa anterior, mantida para consultar o orçamento e preservar a compatibilidade.
 - `assets/css/style.css`: estilos da aplicação web.
 - `assets/js/app.js`: cálculos partilhados, idioma, orçamento e interações das páginas.
+- `assets/fonts/`: fontes Roboto, Roboto Mono e STIX Two Math alojadas localmente; cada licença OFL está junto dos respetivos ficheiros.
 - `LogoIP.jpg` e `images.jpg`: logótipos do Instituto Politécnico e da Universidade Kimpa Vita usados no cabeçalho institucional.
 - `assets/macrophytes/`: fotografias usadas na galeria de macrófitas.
 - `Thèse Fidele_janvier_2021_corrigée.docx`: documento de referência relacionado ao trabalho.
@@ -25,3 +26,5 @@ Aplicação web e aplicação Windows Forms para o dimensionamento de filtros pl
 ## Utilização da aplicação web
 
 Abra um componente no catálogo da página inicial para trabalhar numa página própria. Preencha os campos e clique em **Calcular**; os resultados podem ser impressos e são ocultados quando os dados mudam. Os dados do primeiro andar ficam guardados neste navegador para permitir o cálculo do segundo andar noutra página. O orçamento legado está disponível no menu **Orçamento**.
+
+O ecrã inicial segue a paleta azul e verde e a hierarquia tipográfica do guia visual. As fontes são servidas localmente para manter a apresentação consistente sem depender de serviços externos.
