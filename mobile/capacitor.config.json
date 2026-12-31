@@ -1,0 +1,9 @@
+{
+  "appId": "ao.unikivi.systemehesa",
+  "appName": "SystemEHeSA",
+  "webDir": "www",
+  "backgroundColor": "#DDF3FF",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

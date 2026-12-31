@@ -1,0 +1,24 @@
+{
+  "name": "systemehesa-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicacao Android e iOS do SystemEHeSA, baseada no site oficial.",
+  "scripts": {
+    "build:web": "node scripts/copy-web.mjs",
+    "cap:sync": "npm run build:web && cap sync",
+    "cap:sync:android": "npm run build:web && cap sync android",
+    "cap:sync:ios": "npm run build:web && cap sync ios",
+    "android:init": "npm run build:web && cap add android",
+    "ios:init": "npm run build:web && cap add ios",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
